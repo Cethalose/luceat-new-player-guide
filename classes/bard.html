@@ -92,7 +92,39 @@
 </div>
 <h4 id="college-of-echoes" data-subclass>College of Echoes</h4><div class="path-support" data-path="college-of-echoes">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
-<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Guidance and tales</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="6"><th scope="row">6</th><td>Spirit session</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="14"><th scope="row">14</th><td>Control tales</td><td><span class="status status-catalog">Pending</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Guidance and tales</td><td><span class="status status-partial">Partial</span> Choose a focus, guide a companion’s next check or spend Inspiration to draw a tale. Telling tales currently requires a tracked encounter.</td></tr><tr data-unlock="6"><th scope="row">6</th><td>Spirit session</td><td><span class="status status-partial">Partial</span> Learn a temporary spell in an hour-long session. Your focus can also strengthen eligible Bard spells. Spell choices and eligible effects are limited.</td></tr><tr data-unlock="14"><th scope="row">14</th><td>Control tales</td><td><span class="status status-partial">Partial</span> Roll twice when drawing a tale. Choose one of the results, or any of the twelve tales on doubles. The tales use combat targets and timing.</td></tr></tbody></table></div>
+<h5>Choosing a focus and guiding a check</h5>
+<p>At Bard level 3, choose your focus outside combat with <code>!action bard focus candle</code>. Check your selection with <code>!action bard focus</code>. Other choices are <code>ball</code> for a crystal ball, <code>skull</code>, <code>board</code> for a spirit board and <code>deck</code> for a divining deck.</p>
+<p>Use your action in combat to guide yourself with <code>!action bard guide self</code> or a willing creature within 60 feet with <code>!action bard guide mira</code>. The next supported ability or skill check gains 1d4. Maintain concentration for up to 10 rounds. Losing concentration, becoming incapacitated, starting another concentration spell or entering Rage ends the effect.</p>
+<h5>Drawing and telling a tale</h5>
+<ol>
+<li>With your focus, use <code>!action bard tale draw</code> on your turn in combat. Spend a bonus action and one use of Bardic Inspiration to roll your Inspiration die. Check the result with <code>!action bard tale</code>. Drawing again or taking a short or long rest clears the previous tale.</li>
+<li>From level 14, choose between two rolls. If you roll 3 and 7, use <code>!action bard tale choose 3</code> to keep 3. On doubles, choose any number from 1 to 12.</li>
+<li>Spend your action with <code>!action bard tale tell mira</code> to tell the tale to a creature within 30 feet. To tell it to yourself, try <code>!action bard tale tell self</code>. Some tales need more targets, coordinates or a direction.</li>
+</ol>
+<h5>Reading the tale number</h5>
+<p>Each die below is the size of your Bardic Inspiration die. For example, at level 5, two dice means 2d8. Telling the tale costs no additional Inspiration. The saving throw DC is 8 + your proficiency bonus + your Charisma modifier.</p>
+<ol data-echo-tales>
+<li>For up to 100 rounds, add one die to the listener’s Intelligence, Wisdom and Charisma checks.</li>
+<li>Make a melee spell attack against the target. A hit deals two dice plus your Charisma modifier in force damage.</li>
+<li>Grant temporary HP equal to one die plus your Charisma modifier. Include a second creature the listener can see within 5 feet with <code>!action bard tale tell mira fen</code>.</li>
+<li>Try <code>!action bard tale tell mira 3 4 fen 5 4</code>. Each willing participant spends a reaction to teleport up to 30 feet to a visible, unoccupied landing. Choose visible companions within 30 feet of the listener, up to your Charisma modifier, minimum one.</li>
+<li>For 10 rounds, anyone who hits the listener in melee takes one die of force damage.</li>
+<li>Grant temporary HP equal to one die plus your Bard level. While these points remain, the listener gains +10 feet of speed and +1 AC.</li>
+<li>On a failed Wisdom save, the target takes two dice of psychic damage and becomes incapacitated through its next turn.</li>
+<li>The listener turns invisible through its next turn or until it hits. A qualifying hit adds one die of necrotic damage and frightens the victim.</li>
+<li>Use <code>!action bard tale tell mira wolf ogre</code> to select visible creatures within 30 feet of the listener. A failed Strength save deals three dice of thunder damage and knocks the creature prone. A success halves the damage and prevents the fall.</li>
+<li>Use <code>!action bard tale tell mira north</code> to project a 30-foot cone of fire from the listener. You can also choose south, east or west. Creatures in the cone, including allies, take three dice of fire damage, halved on a successful Dexterity save.</li>
+<li>Restore two dice plus your Charisma modifier in HP. End one condition with a command such as <code>!action bard tale tell mira poisoned</code>. Other options are blinded, deafened, paralyzed and petrified.</li>
+<li>On a failed Intelligence save, the target takes three dice of psychic damage and becomes stunned through its next turn.</li>
+</ol>
+<h5>Calling a session</h5>
+<p>At level 6, use <code>!action bard session</code> to check your options. With a focus, spend one hour outside combat to learn an unknown divination or necromancy spell of a rank you can cast. You keep it until your next long rest. You can do this once per long rest. Include yourself when counting participants. You need at least as many participants as the spell rank, up to your proficiency bonus.</p>
+<ul>
+<li>Solo, try <code>!action bard session detect-magic</code>. The current spell provides narration only.</li>
+<li>For a rank 2 spell, include a willing creature present in the scene by ID. Try <code>!action bard session blindness-deafness owl</code>. The current spell supports blindness only.</li>
+</ul>
+<p>Also from level 6, casting a Bard spell through your focus adds 1d6 to one immediate damage or healing roll. A material component is required. It must have no listed cost and cannot be consumed. Shatter qualifies and can hit allies. Healing Word and Cure Wounds do not. The catalog currently has no qualifying native Bard healing spell. Ongoing effects and detailed equipment handling are pending.</p>
 </div>
 <h4 id="college-of-first-notes" data-subclass>College of First Notes</h4><div class="path-support" data-path="college-of-first-notes">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
