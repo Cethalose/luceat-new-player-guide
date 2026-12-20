@@ -40,13 +40,36 @@
 <p><strong>Feral Instinct (L7).</strong> Advantage on initiative. If surprised at combat’s start and not incapacitated, may act normally on your first turn only if you enter rage before doing anything else. <strong>Brutal Critical (L9/13/17).</strong> Add 1/2/3 additional weapon damage dice to a melee critical hit; these dice are in addition to the critical hit’s ordinary doubled dice. <strong>Relentless Rage (L11).</strong> When damage reduces you to 0 HP while raging without killing you outright, CON save DC 10; success leaves 1 HP. Each use after the first before SR/LR adds 5 to DC; SR/LR resets DC to 10. <strong>Indomitable Might (L18).</strong> Replace a STR check total below your STR score with that score. <strong>Primal Champion (L20).</strong> STR and CON scores +4, maximums 24.</p></details>
 <h4 id="path-of-the-berserker">Path of the Berserker</h4><!-- support:start --><div class="path-support" data-path="path-of-the-berserker">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
-<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Frenzy</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="6"><th scope="row">6</th><td>Mindless Rage</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="10"><th scope="row">10</th><td>Intimidating Presence</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="14"><th scope="row">14</th><td>Retaliation</td><td><span class="status status-catalog">Pending</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Frenzy</td><td><span class="status status-implemented">Verified</span> Choose Frenzy when you enter Rage. You can strike with a bonus action on later turns of that Rage. Gain one level of exhaustion when it ends.</td></tr><tr data-unlock="6"><th scope="row">6</th><td>Mindless Rage</td><td><span class="status status-implemented">Verified</span> Any Rage prevents new charm and fear effects. Existing effects are suppressed while their durations continue to run. They resume only if time remains when Rage ends.</td></tr><tr data-unlock="10"><th scope="row">10</th><td>Intimidating Presence</td><td><span class="status status-partial">Partial</span> Frighten a visible creature with an action. Tracking its immunity after a successful save requires a stable creature ID across encounters.</td></tr><tr data-unlock="14"><th scope="row">14</th><td>Retaliation</td><td><span class="status status-partial">Partial</span> Prepare a melee counterattack against a nearby creature that damages you. This reaction requires a tracked source of damage in combat.</td></tr></tbody></table></div>
+<h5>Choosing Frenzy</h5>
+<p>Use <code>!action rage status</code> to check remaining Rage uses and your exhaustion level. At level 3, start a frenzied Rage with <code>!action rage frenzy</code>. This spends your bonus action and a Rage use. At level 20 you have unlimited uses. A normal Rage still works if you want to avoid the exhaustion cost.</p>
+<ul>
+<li>On each later turn of that Rage, use <code>!action frenzy wolf</code> for one bonus action melee weapon attack. You can do this before or after your normal attacks.</li>
+<li>To attack recklessly, open with <code>!action reckless wolf</code> for a normal strike or <code>!action frenzy reckless wolf</code> for the bonus strike. You must choose on your first attack that turn.</li>
+<li>At level 6, Mindless Rage protects you from charm and fear even if you skip Frenzy. It does not prevent unrelated effects or damage.</li>
+</ul>
+<h5>Managing exhaustion</h5>
+<p>Ending a frenzied Rage costs one level of exhaustion even if you skipped every bonus strike. Each level adds to the earlier penalties.</p>
+<ol>
+<li>Disadvantage on ability checks, including initiative.</li>
+<li>Speed falls to half.</li>
+<li>Disadvantage on attack rolls and saving throws.</li>
+<li>Maximum HP falls to half.</li>
+<li>Speed falls to zero.</li>
+<li>Death.</li>
+</ol>
+<p>A long rest with food and water removes one level. The game assumes you have both unless the campaign records a shortage.</p>
+<h5>Frightening a foe</h5>
+<p>From level 10, spend an action with <code>!action menace wolf</code>. Choose a creature you can see within 30 feet that can see or hear you. It makes a Wisdom save against 8 + your proficiency bonus + your Charisma modifier. A successful save protects it against your Intimidating Presence for 24 game hours.</p>
+<p>On a failed save, the wolf is frightened until the end of your next turn. It cannot willingly move closer to you and has disadvantage on attacks and ability checks while it can see you. On each following turn, spend an action with <code>!action menace extend wolf</code> to extend the fear through the end of your next turn. Fear ends if the wolf ends its turn without line of sight to you or more than 60 feet away.</p>
+<h5>Striking back</h5>
+<p>From level 14, use <code>!action retaliate</code> on your turn. The next creature within 5 feet that damages you before your next turn triggers a melee attack using your reaction. If you have no suitable melee weapon, you make an unarmed strike. You can do this outside Rage. Use <code>!action retaliate cancel</code> to withdraw.</p>
 </div><!-- support:end -->
 <ul class="progression-list">
-<li><strong>L3 Frenzy:</strong> <em>Luceat support: not verified.</em> choose when entering rage. On each subsequent turn in that rage, may make one melee weapon attack as a bonus action. Gain one exhaustion level when the rage ends. This does not grant the bonus attack on the rage-entry turn.</li>
-<li><strong>L6 Mindless Rage:</strong> <em>Luceat support: not verified.</em> cannot become charmed or frightened while raging; suspend an existing charm/frightened effect during rage.</li>
-<li><strong>L10 Intimidating Presence:</strong> <em>Luceat support: not verified.</em> action; choose one creature you can see within 30 ft that can see or hear you. WIS save DC <code>8 + PB + CHA</code>; failure frightened of you until end of your next turn. On following turns, use action to extend to end of next turn. Ends if target ends its turn out of your sight or more than 60 ft away. On a successful save, target is immune to your use of this feature for 24 hours.</li>
-<li><strong>L14 Retaliation:</strong> <em>Luceat support: not verified.</em> when a creature within 5 ft damages you, reaction to make a melee weapon attack against it.</li>
+<li><strong>L3 Frenzy:</strong> <em>Tabletop reference.</em> choose when entering rage. On each subsequent turn in that rage, may make one melee weapon attack as a bonus action. Gain one exhaustion level when the rage ends. This does not grant the bonus attack on the rage-entry turn.</li>
+<li><strong>L6 Mindless Rage:</strong> <em>Tabletop reference.</em> cannot become charmed or frightened while raging; suspend an existing charm/frightened effect during rage.</li>
+<li><strong>L10 Intimidating Presence:</strong> <em>Tabletop reference.</em> action; choose one creature you can see within 30 ft that can see or hear you. WIS save DC <code>8 + PB + CHA</code>; failure frightened of you until end of your next turn. On following turns, use action to extend to end of next turn. Ends if target ends its turn out of your sight or more than 60 ft away. On a successful save, target is immune to your use of this feature for 24 hours.</li>
+<li><strong>L14 Retaliation:</strong> <em>Tabletop reference.</em> when a creature within 5 ft damages you, reaction to make a melee weapon attack against it.</li>
 </ul>
 <h4 id="totem-kin-path">Totem Kin Path</h4><!-- support:start --><div class="path-support" data-path="totem-kin-path">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
