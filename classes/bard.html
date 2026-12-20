@@ -139,7 +139,26 @@
 </div>
 <h4 id="college-of-first-notes" data-subclass>College of First Notes</h4><div class="path-support" data-path="college-of-first-notes">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
-<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Enhanced inspiration and creation</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="6"><th scope="row">6</th><td>Animate object</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="14"><th scope="row">14</th><td>Creation limits</td><td><span class="status status-catalog">Pending</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Enhanced inspiration and creation</td><td><span class="status status-partial">Partial</span> Create temporary items from the available catalog. Your Inspiration also enhances checks, attacks and saves in tracked encounters.</td></tr><tr data-unlock="6"><th scope="row">6</th><td>Animate object</td><td><span class="status status-partial">Partial</span> Animate an object on a combat map and direct it to move, dodge or strike. Commands outside combat are pending.</td></tr><tr data-unlock="14"><th scope="row">14</th><td>Creation limits</td><td><span class="status status-partial">Partial</span> Create several items at once without a price cap. The catalog still limits the objects and sizes you can choose.</td></tr></tbody></table></div>
+<h5>Giving a resonant note</h5>
+<p>At Bard level 3, use <code>!action bard inspire mira</code> as usual. When Mira spends the die during an encounter, her choice also determines the extra effect.</p>
+<ul>
+<li><code>!action bard use check</code> rolls the Inspiration die twice and uses the higher result for the ability check.</li>
+<li><code>!action bard use attack</code> produces a thunder burst even on a miss. The game automatically targets the defender and visible enemies within 5 feet of it. Each takes thunder damage equal to the Inspiration roll unless it succeeds on a Constitution save.</li>
+<li><code>!action bard use save</code> gives Mira temporary HP equal to the Inspiration roll plus your Charisma modifier, minimum one. The game keeps the larger temporary HP pool.</li>
+</ul>
+<h5>Creating temporary gear</h5>
+<p>At level 3, check your options with <code>!action bard create</code>. Use <code>!action bard create longsword</code> to create one nonmagical item. In combat, creation takes a full action and requires free space within 10 feet. Your first creation per long rest is free. To create again, spend a spell slot of rank 2 or higher, for example <code>!action bard create slot 2 shield</code>. Before level 14, creating another item replaces the previous one. Items last a number of game hours equal to your proficiency bonus.</p>
+<p>Use <code>!action equip longsword</code> and <code>!action unequip longsword</code> outside combat. The game prefers a permanent copy if you own one. You cannot sell temporary items or bind them permanently.</p>
+<p>Initially you can create a Medium or smaller item worth up to 20 gold pieces per Bard level. The size limit rises to Large at level 6. At level 14, the price cap disappears. Try <code>!action bard create spyglass dagger</code> to create two different items together. Your Charisma modifier sets the item limit, minimum two. Earlier items remain until they expire or you replace them. At the item limit, name the item to replace. For example, after using your free creation, spend a slot with <code>!action bard create slot 2 crowbar replace dagger</code> to swap a dagger for a crowbar. Only one item can be larger than Small, up to Huge. The catalog currently covers carried gear and tools. Large and Huge constructions are pending.</p>
+<h5>Animating an object</h5>
+<p>At level 6, use your action to animate a visible, loose, nonmagical object within 30 feet. Choose a Large or smaller object on the map with room to move, for example <code>!action bard animate crate</code>. Carried items, temporary creations and disarmed gear are ineligible. Your first animation per long rest is free. For another, spend a spell slot of rank 3 or higher with <code>!action bard animate slot 3 chair</code>.</p>
+<p>The relic acts immediately after you. Queue an order as a bonus action or give one free order after granting Bardic Inspiration that turn. Then use <code>!action end turn</code>.</p>
+<ul>
+<li><code>!action bard relic attack wolf</code> orders a slam. To move first, use <code>!action bard relic attack wolf 3 2</code>.</li>
+<li><code>!action bard relic move 3 2</code> orders a move and Dodge. Choose a straight path within its speed on the two-dimensional grid. Without an order it dodges.</li>
+</ul>
+<p>Creatures on the ground with movement speed who start their turns within 10 feet of the relic receive an automatic speed adjustment. Allies gain 10 feet and opponents lose 10 feet. Your relic lasts up to 600 rounds and ends on defeat, replacement or encounter end.</p>
 </div>
 <h4 id="college-of-radiant-courts" data-subclass>College of Radiant Courts</h4><div class="path-support" data-path="college-of-radiant-courts">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
