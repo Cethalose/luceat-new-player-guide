@@ -93,7 +93,32 @@
 </div>
 <h4 id="storm-breaker-path" data-subclass>Storm Breaker Path</h4><div class="path-support" data-path="storm-breaker-path">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
-<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Storm aura</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="6"><th scope="row">6</th><td>Environmental protection</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="10"><th scope="row">10</th><td>Shared resistance</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="14"><th scope="row">14</th><td>Storm reaction</td><td><span class="status status-catalog">Pending</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Storm aura</td><td><span class="status status-implemented">Verified</span> Choose a storm that pulses when you enter Rage. Pulse again with a bonus action. The aura uses mapped positions and cover.</td></tr><tr data-unlock="6"><th scope="row">6</th><td>Environmental protection</td><td><span class="status status-partial">Partial</span> Gain resistance even outside Rage. Your storm also lets you ignite objects, swim or freeze water. General weather and underwater breathing checks are pending.</td></tr><tr data-unlock="10"><th scope="row">10</th><td>Shared resistance</td><td><span class="status status-partial">Partial</span> Share your storm resistance with selected creatures in your active aura. Damage outside tracked encounters is pending.</td></tr><tr data-unlock="14"><th scope="row">14</th><td>Storm reaction</td><td><span class="status status-partial">Partial</span> Prepare a Desert or Sea reaction during Rage, or freeze a foe with a Tundra pulse. These effects use tracked encounter attacks and movement.</td></tr></tbody></table></div>
+<h5>Choosing your storm</h5>
+<p>From level 3, choose <code>!action storm desert</code>, <code>!action storm sea</code> or <code>!action storm tundra</code> outside combat. You can choose once per Barbarian level. Use <code>!action storm status</code> to check your choice.</p>
+<p>Entering Rage triggers a pulse. On later turns during Rage, spend a bonus action to pulse again. The aura reaches 10 feet from your nearest occupied square. Total cover blocks it. Fog can hide a lightning target without blocking the aura itself. The save DC is 8 + your proficiency bonus + your Constitution modifier.</p>
+<ul>
+<li><strong>Desert.</strong> Use <code>!action rage</code> and later <code>!action storm pulse</code>. Every other creature in the aura takes fire damage, <strong>including your allies</strong>. Check their positions before entering Rage.</li>
+<li><strong>Sea.</strong> Use <code>!action rage wolf</code> or <code>!action storm pulse wolf</code> to strike one other creature you can see in the aura with lightning. A successful Dexterity save halves the damage. Omit the target to skip the lightning.</li>
+<li><strong>Tundra.</strong> Use <code>!action rage</code> or <code>!action storm pulse</code> to give yourself and allies in the aura temporary HP. Choose specific recipients with <code>!action storm pulse self mira</code>. Separate IDs with spaces. Keep the higher temporary HP total each time.</li>
+</ul>
+<p>Desert damage and Tundra temporary HP start at 2 and increase to 3, 4, 5 and 6 at levels 5, 10, 15 and 20. Sea damage starts at 1d6 and increases to 2d6 at 10, 3d6 at 15 and 4d6 at 20.</p>
+<h5>Using Storm Soul</h5>
+<p>At level 6, use <code>!action storm soul</code> to review your benefits. Desert grants fire resistance, Sea grants lightning resistance and Tundra grants cold resistance. The game records heat protection, underwater breathing and cold protection respectively. Their environmental checks are pending.</p>
+<ul>
+<li>Desert lets you spend an action with <code>!action storm ignite crate</code>. Choose the ID of an unattended flammable object on the encounter map within 5 feet. Fire spread is pending.</li>
+<li>Sea gives you a swimming speed of 30 feet in mapped water.</li>
+<li>Tundra lets you spend an action with <code>!action storm ice 3 2</code> to freeze an adjacent, unoccupied 5-foot water square for one minute.</li>
+</ul>
+<h5>Protecting allies</h5>
+<p>From level 10, allies in your active aura share your resistance. Use <code>!action storm shield mira fen</code> on your turn while raging to select recipients for this Rage. Use <code>!action storm shield</code> to return to all allies. Choosing recipients costs no action. Multiple sources of the same resistance do not stack.</p>
+<h5>Turning the storm against a foe</h5>
+<p>At level 14, use <code>!action storm ready</code> during a Desert or Sea Rage. The first qualifying trigger spends your reaction. Prepare it again for another use. It stays ready until it triggers, you use <code>!action storm cancel</code> or Rage ends.</p>
+<ul>
+<li>Desert reacts when an attacker inside your aura hits you. On a failed Dexterity save, the attacker takes fire damage equal to half your Barbarian level, rounded down.</li>
+<li>Sea reacts when you hit a creature inside your aura. On a failed Strength save, it falls prone.</li>
+<li>Tundra works during a pulse. Use <code>!action rage freeze wolf</code> or <code>!action storm pulse freeze wolf</code>. Use the ID of a visible foe in the aura. On a failed Strength save, its speed falls to zero until the start of your next turn. To select temporary HP recipients too, use <code>!action storm pulse freeze wolf self mira</code>.</li>
+</ul>
 </div>
 <h4 id="ancestral-ward-path" data-subclass>Ancestral Ward Path</h4><div class="path-support" data-path="ancestral-ward-path">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
