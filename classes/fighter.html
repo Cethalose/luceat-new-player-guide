@@ -105,7 +105,34 @@
 </div>
 <h4 id="runemark-archer" data-subclass>Runemark Archer</h4><div class="path-support" data-path="runemark-archer">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
-<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Magic shots</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="7"><th scope="row">7</th><td>Redirect and magic arrows</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="10"><th scope="row">10</th><td>Shot options</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="15"><th scope="row">15</th><td>Recharge</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="18"><th scope="row">18</th><td>Damage upgrade</td><td><span class="status status-catalog">Pending</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Magic shots</td><td><span class="status status-partial">Partial</span> Choose a skill, a cantrip and two Arcane Shot options. Shot effects use encounter data. Sightings from earlier scenes and social effects outside combat are pending.</td></tr><tr data-unlock="7"><th scope="row">7</th><td>Redirect and magic arrows</td><td><span class="status status-partial">Partial</span> Learn another option. Your bow attacks count as magical. Spend a bonus action to redirect a miss. Adding an Arcane Shot to the redirected attack is pending.</td></tr><tr data-unlock="10"><th scope="row">10</th><td>Shot options</td><td><span class="status status-implemented">Verified</span> Learn a fourth shot option. You still have two uses per rest.</td></tr><tr data-unlock="15"><th scope="row">15</th><td>Recharge</td><td><span class="status status-implemented">Verified</span> Learn a fifth option. If you roll initiative with no Arcane Shot uses remaining, regain one.</td></tr><tr data-unlock="18"><th scope="row">18</th><td>Damage upgrade</td><td><span class="status status-implemented">Verified</span> Learn a sixth option. All eight shot options have stronger damage at Fighter level 18.</td></tr></tbody></table></div>
+<h5>Training your archer</h5>
+<p>Use <code>!action arrow status</code> to check your training and remaining uses. Make these choices outside combat.</p>
+<ul>
+<li>Use <code>!action arrow lore arcana druidcraft</code> to learn a skill and a cantrip. Choose an untrained skill, Arcana or Nature, and one cantrip, Druidcraft or Prestidigitation. You make this choice once.</li>
+<li>Use <code>!action arrow learn banishing bursting</code> to learn your first two shots at Fighter level 3. Choose one more at levels 7, 10, 15 and 18, for example <code>!action arrow learn seeking</code>. Each choice must be new.</li>
+</ul>
+<p>Outside combat, try <code>!action arrow lore cast leaves</code> or <code>!action arrow lore cast bird</code> with Druidcraft. With Prestidigitation, try <code>!action arrow lore cast sparks</code> or <code>!action arrow lore cast chime</code>. You can also use <code>!action arrow lore cast clean dagger</code> or <code>!action arrow lore cast soil dagger</code> if you carry exactly one dagger. Weather forecasting and changes to world lighting are pending.</p>
+<h5>Firing an Arcane Shot</h5>
+<p>Equip a shortbow or longbow. Your two uses are shared across all learned shots and return after a short or long rest. You can use Arcane Shot once per turn. The six shots below spend a use only on a hit. Your save DC is 8 + your proficiency bonus + your Intelligence modifier. Replace the names and coordinates below with targets on your encounter grid. Use IDs or put hyphens between words in a name.</p>
+<ul>
+<li><code>!action arrow banishing wolf</code> removes the wolf until the end of its next turn on a failed Charisma save. At level 18 the arrow also deals 2d6 force damage.</li>
+<li><code>!action arrow beguiling wolf mira</code> adds 2d6 psychic damage. Choose an ally within 30 feet of the wolf. On a failed Wisdom save the wolf is charmed by Mira until the start of your next turn or until she attacks it, damages it or casts a spell on it.</li>
+<li><code>!action arrow enfeebling wolf</code> adds 2d6 necrotic damage. A failed Constitution save halves the wolf’s weapon damage until the start of your next turn.</li>
+<li><code>!action arrow shadow wolf</code> adds 2d6 psychic damage. A failed Wisdom save limits sight to 5 feet for weapon attacks until the start of your next turn.</li>
+<li><code>!action arrow bursting wolf</code> deals 2d6 force damage to the wolf and every other creature within 10 feet of it. Check your own position and your allies’ positions before firing.</li>
+<li><code>!action arrow grasping wolf</code> adds 2d6 poison damage and slows the wolf by 10 feet. Brambles deal 2d6 slashing damage the first time it moves each turn, even if pushed. Teleportation avoids that damage.</li>
+</ul>
+<p>At level 18, Beguiling, Enfeebling, Shadow, Bursting and both Grasping damage rolls use 4d6 instead of 2d6.</p>
+<p>Brambles last 10 rounds or until the archer uses Grasping again. Spend your action to try removing them with <code>!action arrow remove self</code> for yourself or <code>!action arrow remove mira</code> for an adjacent creature. You need a Strength (Athletics) check that meets the archer’s save DC.</p>
+<h5>Firing without an attack roll</h5>
+<p>Both shots spend a use even if they reach no one. They deal normal bow damage plus 1d6, increasing to 2d6 extra at level 18. A successful Dexterity save halves the total damage.</p>
+<ul>
+<li><code>!action arrow piercing 4 2</code> fires a 30-foot line through square (4, 2). The arrow passes through cover and deals piercing damage to every creature in the line, including allies.</li>
+<li><code>!action arrow seeking wolf</code> follows an open path around corners within bow range and adds force damage. Choose a creature seen in this encounter within the last 10 rounds. A failed save also reveals its location.</li>
+</ul>
+<h5>Redirecting a miss</h5>
+<p>From level 7, use <code>!action arrow curve ogre</code> after a miss and before another attack. Spend your bonus action to reroll with the same bow against a different target within 60 feet of the original target and within bow range. Long range gives disadvantage. Your magical arrows bypass defenses limited to nonmagical attacks. Ordinary piercing resistance still applies.</p>
 </div>
 <h4 id="banner-rider" data-subclass>Banner-Rider</h4><div class="path-support" data-path="banner-rider">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
