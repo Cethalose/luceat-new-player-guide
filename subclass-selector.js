@@ -4,7 +4,7 @@ const subclassIdsByClass = {
   artificer: ["field-alchemist","warding-smith","clockwork-sapper","steelbound-companion-smith"],
   barbarian: ["path-of-the-berserker","totem-kin-path"],
   bard: ["college-of-lore","college-of-battle-hymns"],
-  cleric: ["lantern-archive-domain","life-domain","dawn-vigil-domain-ember-mercy-domain","green-mantle-domain","storm-bell-domain","mirrored-road-domain","war-banner-domain"],
+  cleric: ["lantern-archive-domain","life-domain","dawn-vigil-domain","green-mantle-domain","storm-bell-domain","mirrored-road-domain","war-banner-domain"],
   druid: ["circle-of-the-land","circle-of-moonlit-forms"],
   fighter: ["champion","tactical-dice-captain","arcane-weapon-adept"],
   monk: ["way-of-the-open-hand","way-of-the-veiled-step","way-of-the-still-flame"],
@@ -18,7 +18,10 @@ const subclassIdsByClass = {
 
 const corpus = document.querySelector(".progression-corpus");
 const className = corpus && corpus.dataset.class;
-const subclassIds = subclassIdsByClass[className] || [];
+const subclassIds = [
+  ...(subclassIdsByClass[className] || []),
+  ...Array.from(document.querySelectorAll("[data-subclass]"), heading => heading.id)
+];
 const headings = subclassIds.map(id => document.getElementById(id)).filter(Boolean);
 
 if (corpus && headings.length === subclassIds.length) {
@@ -28,7 +31,7 @@ if (corpus && headings.length === subclassIds.length) {
     const heading = document.getElementById(id);
     if (!heading) return;
     const nodes = [heading];
-    for (let node = heading.nextElementSibling; node && !/^H[1-3]$/.test(node.tagName); node = node.nextElementSibling) nodes.push(node);
+    for (let node = heading.nextElementSibling; node && !headings.includes(node) && !/^H[1-3]$/.test(node.tagName); node = node.nextElementSibling) nodes.push(node);
     for (const node of nodes) corpus.insertBefore(node, firstSubclass);
   };
   moveBaseSection("how-" + className + "-spellcasting-works");
@@ -44,7 +47,7 @@ if (corpus && headings.length === subclassIds.length) {
   selector.append(title);
 
   const help = document.createElement("p");
-  help.textContent = "Choose a subclass to view its complete mechanically meaningful progression. Switch choices here without scrolling through the other subclasses.";
+  help.textContent = "Choose a path to see its level requirements and development status. Pending abilities may be unavailable during play.";
   selector.append(help);
 
   const tablist = document.createElement("div");
@@ -79,7 +82,7 @@ if (corpus && headings.length === subclassIds.length) {
     const tab = document.createElement("button");
     tab.type = "button";
     tab.id = "tab-" + heading.id;
-    tab.textContent = heading.textContent;
+    tab.textContent = heading.textContent + (["oath-of-the-open-road", "school-of-translation"].includes(heading.id) ? " (retired)" : "");
     tab.dataset.subclassTarget = heading.id;
     tab.setAttribute("role", "tab");
     tab.setAttribute("aria-controls", panel.id);
@@ -93,7 +96,7 @@ if (corpus && headings.length === subclassIds.length) {
   const attachCasting = (headingId, panelId) => {
     const heading = document.getElementById(headingId);
     const panel = panelById.get(panelId);
-    if (!heading || !panel) return;
+    if (!heading || !panel || panel.contains(heading)) return;
     let node = heading;
     while (node) {
       const next = node.nextElementSibling;
@@ -126,7 +129,16 @@ if (corpus && headings.length === subclassIds.length) {
     });
   }
 
-  const addressed = location.hash.slice(1);
-  const addressedTab = tabs.find(tab => tab.dataset.subclassTarget === addressed);
-  if (addressedTab) select(addressedTab, false);
+  function showAddressedTab() {
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target?.closest(".subclass-panel");
+    if (!panel) return;
+    const tab = tabs.find(t => t.getAttribute("aria-controls") === panel.id);
+    if (tab) {
+      select(tab, false);
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", showAddressedTab);
+  showAddressedTab();
 }
