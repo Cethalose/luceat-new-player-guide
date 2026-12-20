@@ -66,13 +66,24 @@
 </ul>
 <h4 id="college-of-battle-hymns">College of Battle Hymns</h4><!-- support:start --><div class="path-support" data-path="college-of-battle-hymns">
 <p>Choose at level 3. Pending means the complete rule still needs implementation or verification.</p>
-<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Bonus Proficiencies / Combat Inspiration</td><td><span class="status status-catalog">Pending</span></td></tr><tr data-unlock="6"><th scope="row">6</th><td>Extra Attack</td><td><span class="status status-implemented">Verified</span> Attack twice when you take the Attack action. Multiple sources do not add together.</td></tr><tr data-unlock="14"><th scope="row">14</th><td>Battle Magic</td><td><span class="status status-catalog">Pending</span></td></tr></tbody></table></div>
+<div class="table-scroll"><table><thead><tr><th>Level</th><th>Feature goal</th><th>Development build</th></tr></thead><tbody><tr data-unlock="3"><th scope="row">3</th><td>Bonus Proficiencies / Combat Inspiration</td><td><span class="status status-partial">Partial</span> Gain medium armor, shield and martial weapon proficiency. An inspired companion can prepare extra weapon damage or a defensive reaction. Roll-by-roll decisions are pending.</td></tr><tr data-unlock="6"><th scope="row">6</th><td>Extra Attack</td><td><span class="status status-implemented">Verified</span> Attack twice when you take the Attack action. Multiple sources do not add together.</td></tr><tr data-unlock="14"><th scope="row">14</th><td>Battle Magic</td><td><span class="status status-partial">Partial</span> After casting a supported Bard spell with your action, spend a bonus action on one weapon attack. The full spell catalog is pending.</td></tr></tbody></table></div>
+<h5>Preparing equipment</h5>
+<p>At Bard level 3, you gain proficiency with medium armor, shields and martial weapons. You still need the items in your inventory. Outside combat, try <code>!action equip scale-mail</code> and <code>!action equip shield</code>. For a two-handed bow, use <code>!action unequip shield</code> before <code>!action equip longbow</code>. Equipment checks currently cover standard Bard gear with known proficiencies.</p>
+<h5>Using Combat Inspiration</h5>
+<p>Give a companion your die with <code>!action bard inspire mira</code>. In combat, Mira can choose one of two extra ways to spend that die. Prepare the choice before the roll. Use <code>!action bard use cancel</code> to withdraw and keep the die.</p>
+<ul>
+<li><code>!action bard use damage</code> adds the die to the next weapon damage roll. A miss or spell attack leaves the die available. The current rule adds one die even on a critical hit. Critical hit handling is pending review.</li>
+<li><code>!action bard use defense</code> spends a reaction on the next qualifying noncritical hit against you. Add the die to your armor class against that attack only. This can turn a hit into a miss. Tracked weapon and spell attack rolls qualify.</li>
+</ul>
+<h5>Choosing between attacks and a spell</h5>
+<p>At level 6, Extra Attack lets you strike twice with the Attack action. Use <code>!action attack wolf</code> for each strike. A miss still spends a strike. You can switch targets between strikes or replace one with <code>!action grapple wolf</code> if you have a free hand. A loading weapon can fire only once per action. Combining Extra Attack from two classes does not grant a third strike.</p>
+<p>At level 14, Battle Magic lets you follow a Bard spell with a weapon attack on the same turn. Use your action to cast a spell you know, such as <code>!action cast cure wounds on myself</code>. If you learned Arcane Bolt through Magical Secrets, you could instead cast <code>!action cast arcane bolt at wolf</code>. Then use <code>!action war attack wolf</code> with your remaining bonus action. This gives one weapon attack. Extra Attack applies only when you take the Attack action.</p>
 </div><!-- support:end -->
 <ul class="progression-list">
 <li><strong>L3 Bonus Proficiencies:</strong> <em>Tabletop reference.</em> medium armor, shields, martial weapons.</li>
-<li><strong>L3 Combat Inspiration:</strong> <em>Luceat support: not verified.</em> recipient may instead add its Inspiration die to a weapon damage roll it just made; or use reaction when attacked, roll/add to AC against that attack after seeing attack roll but before knowing whether it hits. Either spends the die.</li>
-<li><strong>L6 Extra Attack:</strong> <em>Luceat support: not verified.</em> two attacks.</li>
-<li><strong>L14 Battle Magic:</strong> <em>Luceat support: not verified.</em> after using your action to cast a bard spell, make one weapon attack as a bonus action.</li>
+<li><strong>L3 Combat Inspiration:</strong> <em>Tabletop reference.</em> recipient may instead add its Inspiration die to a weapon damage roll it just made; or use reaction when attacked, roll/add to AC against that attack after seeing attack roll but before knowing whether it hits. Either spends the die.</li>
+<li><strong>L6 Extra Attack:</strong> <em>Tabletop reference.</em> two attacks.</li>
+<li><strong>L14 Battle Magic:</strong> <em>Tabletop reference.</em> after using your action to cast a bard spell, make one weapon attack as a bonus action.</li>
 </ul>
 <h3 id="how-bard-spellcasting-works">How Bard spellcasting works</h3>
 <p>The primary table above contains cantrip, spells-known, and spell-slot changes. Slots recover on a long rest; cantrips spend no slot.</p>
