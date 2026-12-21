@@ -14,12 +14,12 @@
 <p>Start with four cantrip choices and two leveled spell choices. Add a cantrip at levels 4 and 10. Gain one leveled spell choice at each level from 2 through 11 and at levels 13, 15 and 17, reaching 15 choices. On gaining a Sorcerer level, you can exchange one earlier leveled choice with a command such as <code>!action sorcerer swap sleep magic-missile</code>. Cantrips cannot be exchanged.</p>
 <p>The available spell list currently extends through spell level 2. Some utility spells have limited effects. The progression table shows the intended higher levels.</p>
 <h5>Trading points and slots</h5>
-<p>From level 2, your maximum sorcery points equal your Sorcerer level. Use <code>!action sorcerer points 1</code> to convert a level 1 slot to one point. For a higher slot, enter its level to gain that many points, up to your maximum.</p>
+<p>From level 2, your maximum sorcery points equal your Sorcerer level. Use <code>!action sorcerer points 1</code> to convert a level 1 slot to one point. For a higher slot, enter its level to gain that many points. The conversion requires enough room for all the points.</p>
 <p>Use <code>!action sorcerer slot 1</code> to spend two points on a temporary level 1 slot. Creating a slot of level 1, 2, 3, 4 or 5 costs 2, 3, 5, 6 or 7 points respectively. Either conversion takes a bonus action in combat.</p>
 <p>A long rest refills your points and removes temporary slots. At level 20, a short rest also restores up to four spent points.</p>
 <h5>Choosing Metamagic</h5>
 <p>Outside combat, choose two options at level 3, then one more at level 10 and another at 17. Choose each separately with commands such as <code>!action sorcerer choose quickened</code> and <code>!action sorcerer choose distant</code>. These choices are permanent.</p>
-<p>On your turn in mapped combat, prepare one learned option for your next supported spell. Use <code>!action sorcerer meta cancel</code> to withdraw. Empowered Spell and Twinned Spell are pending.</p>
+<p>On your turn in mapped combat, prepare one learned option for your next supported spell. You can combine Empowered Spell with one other option by preparing both before casting. Use <code>!action sorcerer meta cancel</code> to clear both preparations.</p>
 <ul>
 <li><strong>Careful Spell</strong> costs 1 point. Use <code>!action sorcerer meta careful mira kai</code> to let other creatures automatically pass the initial save against your spell. Choose up to your Charisma modifier in creatures, minimum one. A successful save may still mean half damage.</li>
 <li><strong>Heightened Spell</strong> costs 3 points. Use <code>!action sorcerer meta heightened wolf</code> to give the wolf disadvantage on its first save against the spell.</li>
@@ -27,6 +27,15 @@
 <li><strong>Quickened Spell</strong> costs 2 points. Use <code>!action sorcerer meta quickened</code> to cast a one-action spell as a bonus action. The only other spells you can cast that turn are one-action cantrips.</li>
 <li><strong>Distant Spell</strong> costs 1 point. Use <code>!action sorcerer meta distant</code> before <code>!action cast shocking grasp at wolf</code> to reach 30 feet with a touch spell. For a spell with at least 5 feet of range, double the range.</li>
 <li><strong>Extended Spell</strong> costs 1 point. Use <code>!action sorcerer meta extended</code> before <code>!action cast mirror image on myself</code> to double its duration. This works on durations of at least one minute, up to a maximum of 24 hours.</li>
+</ul>
+<h5>Rerolling damage dice</h5>
+<p>Learn <strong>Empowered Spell</strong> with <code>!action sorcerer choose empowered</code>. In combat, try <code>!action sorcerer meta empowered 2</code> followed by <code>!action cast shatter at wolf slot 2</code>. This reserves 1 point and spends it only if a die is rerolled.</p>
+<p>Choose a threshold from 1 to 12 before casting. For example, 2 rerolls the first dice showing 1 or 2. Keep the new rolls, even if lower. The limit is your Charisma modifier in dice, minimum one, across all initial damage rolls for that cast. Shatter uses one shared damage roll, but each creature saves and applies its defenses separately. Later damage is pending.</p>
+<h5>Adding a second target</h5>
+<p>Learn <strong>Twinned Spell</strong> with <code>!action sorcerer choose twinned</code>. In combat, name the second creature first with <code>!action sorcerer meta twinned bear</code>, then cast at the first creature. Choose two distinct living creatures you can see within range. The spell must be a supported Sorcerer spell that can target only one creature at the chosen slot level. Area spells, Magic Missile and Scorching Ray are excluded.</p>
+<ul>
+<li>Try <code>!action cast arcane bolt at wolf</code>. Spend 1 point for a cantrip. Roll each attack and its damage separately.</li>
+<li>For two humanoids, use <code>!action sorcerer meta twinned scout</code> followed by <code>!action cast hold person at guard</code> at its base level. Spend points equal to the spell’s level and one spell slot. Each creature saves separately. One concentration effect covers the creatures that fail.</li>
 </ul>
 </section><!-- sorcerer:end -->
 <p>The primary table combines this class's level features and material resource progression. Each spell-rank column shows the slots available at that rank; a dash means none.</p>
