@@ -476,3 +476,46 @@ tr:target, tr:hover{background:#302146}
  .vista img{object-position:50% top}
  .quiet .intro p{max-width:25ch}
 }
+
+/* Illustrated class pages and directory */
+.theme-warlock { --gold: #ff8994; --paper: #200b14; }
+.theme-artificer { --gold: #65e1dd; --paper: #092128; }
+.theme-barbarian { --gold: #a2e7ff; --paper: #0e202d; }
+.theme-bard { --gold: #ff9fcb; --paper: #2d1022; }
+.theme-cleric { --gold: #ffe5a1; --paper: #24202a; }
+.theme-druid { --gold: #91e894; --paper: #092119; }
+.theme-fighter { --gold: #84baff; --paper: #0b1931; }
+.theme-monk { --gold: #ffb464; --paper: #29160d; }
+.theme-paladin { --gold: #ffd073; --paper: #2c1020; }
+.theme-ranger { --gold: #d4df84; --paper: #1b210e; }
+.theme-rogue { --gold: #b8bcff; --paper: #10132b; }
+.theme-sorcerer { --gold: #ff9569; --paper: #2c110e; }
+.illustrated,.gallery a {
+  --accent-strong:var(--gold);
+  --line:color-mix(in srgb,var(--gold) 30%,var(--paper));
+  --panel:color-mix(in srgb,var(--paper) 94%,var(--gold));
+  --panel-strong:color-mix(in srgb,var(--paper) 88%,var(--gold));
+  --table:var(--paper);
+  --muted:#d2d5df;
+  background:var(--paper);
+}
+.illustrated :is(.mast,button,select,input){background:var(--paper);border-color:var(--line)}
+.illustrated code{color:var(--gold)}
+.vista.portrait{background:var(--paper);border-color:var(--gold)}
+.portrait img{width:72%;object-position:50% 30%}
+.portrait:before{background:linear-gradient(90deg,var(--paper) 28%,transparent 51%)}
+.portrait .intro p{max-width:26ch}
+.portrait .intro{width:38%}
+.class-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;font-weight:650}
+.class-links a:first-child{background:var(--gold);color:var(--paper);padding:.7em 1em;border-radius:6px;text-shadow:none;text-decoration:none}
+.class-links a:first-child:hover{background:white}
+.gallery a{overflow:hidden;background:var(--panel)}
+.gallery a img{display:block;width:calc(100% + 40px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-20px -20px 17px;border-bottom:2px solid var(--gold)}
+.gallery a:hover,.gallery a:focus-visible{border-color:var(--gold);box-shadow:0 0 22px color-mix(in srgb,var(--gold) 18%,transparent)}
+@media(max-width:680px){
+  .portrait img{width:100%}
+  .portrait .intro{width:100%}
+  .portrait:before{background:linear-gradient(0deg,var(--paper) calc(100% - 56vw),transparent calc(100% - 35vw))}
+  .vista.portrait .shell{padding-top:52vw}
+  .class-links{gap:1rem;font-size:.9rem}
+}
