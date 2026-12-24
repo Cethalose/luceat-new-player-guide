@@ -27,3 +27,12 @@
   #browse .tools label {flex-basis:120px}
   #browse .tools {gap:.65rem}
 }
+#gear [data-kind="adventuring-gear"] {--stripe:#deab85}
+#gear [data-kind="container"] {--stripe:#92d2b8}
+#gear [data-kind="pack"] {--stripe:#d7c585}
+#gear [data-kind="spellcasting-focus"] {--stripe:#c6b3e8}
+#gear [data-kind="tool"] {--stripe:#a6c8c6}
+#gear details {margin:0 0 1rem;padding:.55rem .8rem;background:var(--shade)}
+#gear ul {padding-left:1.15rem;margin:.65rem 0}
+#gear article:target {outline:2px solid var(--gold)}
+#gear:has(details[open]) {align-items:start}

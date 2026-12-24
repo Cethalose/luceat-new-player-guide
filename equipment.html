@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Equipment | Luceat New Player’s Guide</title>
-    <meta name="description" content="Compare mundane weapons, armor, shields and ammunition from Luceat’s SRD 5.1 catalogue.">
+    <meta name="description" content="Compare weapons, armor, ammunition, tools, packs, containers and adventuring supplies from Luceat’s SRD 5.1 catalogue.">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="world.css">
   <link rel="icon" href="art/star.svg"><link rel="stylesheet" href="equipment.css"><script defer src="equipment.js"></script></head>
@@ -15,18 +15,23 @@
   <div class="shell"><div class="intro">
     <div class="kicker">Luceat &nbsp; / &nbsp; Field guide</div>
     <h1>Equipment</h1><div class="rule" aria-hidden="true">✦</div>
-    <p>Take the shield or swing with both hands? Find the right kit for your next fight.</p>
+    <p>A blade for the road, a rope for the climb, and enough oil to make it home.</p>
     <a class="gold" href="#browse">Browse gear &nbsp; →</a>
   </div></div>
 </header>
 <main class="shell" id="browse">
-  <div class="row"><h2>The armory</h2><a href="#rules">Gear rules ↓</a></div>
-  <p class="section-intro">These are base prices and weights for the development ruleset. Local stock and prices may vary. Check your class proficiencies before choosing gear. The new equipment is awaiting game deployment.</p>
+  <div class="row"><h2>The outfitter</h2><a href="#rules">Gear rules ↓</a></div>
+  <p class="section-intro">Compare base prices and weights, then open a pack to see what’s inside. Search for an item to find packs that include it. Stock and prices may vary in play. Your server version may differ from this development catalogue.</p>
   <div class="tools" hidden>
-    <label>Search gear<input type="search" id="find" placeholder="Try finesse or longbow"></label>
+    <label>Search gear<input type="search" id="find" placeholder="Try rope, lantern or finesse"></label>
     <label>Category<select id="kind">
       <option value="">All equipment</option><option value="weapon">Weapons</option>
       <option value="armor">Armor &amp; shield</option><option value="ammunition">Ammunition</option>
+      <option value="adventuring-gear">Adventuring gear</option>
+      <option value="pack">Equipment packs</option>
+      <option value="container">Containers</option>
+      <option value="spellcasting-focus">Spellcasting focuses</option>
+      <option value="tool">Tools &amp; instruments</option>
     </select></label>
     <label>Order by<select id="sort"><option value="name">Name</option><option value="price">Lowest price</option><option value="weight">Lightest</option></select></label>
     <button type="button" id="clear">Reset</button>
@@ -34,6 +39,55 @@
   </div>
   <div id="gear">
 <!-- catalogue -->
+    <article id="abacus" data-kind="adventuring-gear" data-name="Abacus" data-price="2" data-weight="2">
+      <small>Adventuring gear</small>
+      <h3>Abacus</h3>
+      <b><code>abacus</code></b>
+      <p>Track sums with sliding beads.</p>
+      <footer>2 gp<span>2 lb</span></footer>
+    </article>
+    <article id="acid" data-kind="adventuring-gear" data-name="Acid (vial)" data-price="25" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Acid (vial)</h3>
+      <b><code>acid</code></b>
+      <p>Splash within 5 ft or throw up to 20 ft. An improvised ranged hit deals 2d6 acid.</p>
+      <footer>25 gp<span>1 lb</span></footer>
+    </article>
+    <article id="alchemists-supplies" data-kind="tool" data-name="Alchemist&#x27;s Supplies" data-price="50" data-weight="8">
+      <small>Tool</small>
+      <h3>Alchemist&#x27;s Supplies</h3>
+      <b><code>alchemists-supplies</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>50 gp<span>8 lb</span></footer>
+    </article>
+    <article id="alchemists-fire" data-kind="adventuring-gear" data-name="Alchemist&#x27;s fire (flask)" data-price="50" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Alchemist&#x27;s fire (flask)</h3>
+      <b><code>alchemists-fire</code></b>
+      <p>Throw up to 20 ft. An improvised ranged hit ignites the target for 1d4 fire at each turn start until a DC 10 Dexterity action extinguishes it.</p>
+      <footer>50 gp<span>1 lb</span></footer>
+    </article>
+    <article id="alms-box" data-kind="adventuring-gear" data-name="Alms box" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>Alms box</h3>
+      <b><code>alms-box</code></b>
+      <p>Collect offerings in a small box from the priest’s pack.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
+    </article>
+    <article id="amulet" data-kind="spellcasting-focus" data-name="Amulet" data-price="5" data-weight="1">
+      <small>Spellcasting focus</small>
+      <h3>Amulet</h3>
+      <b><code>amulet</code></b>
+      <p>A cleric or paladin can hold this symbol, wear it visibly or display it on a shield.</p>
+      <footer>5 gp<span>1 lb</span></footer>
+    </article>
+    <article id="antitoxin" data-kind="adventuring-gear" data-name="Antitoxin (vial)" data-price="50" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Antitoxin (vial)</h3>
+      <b><code>antitoxin</code></b>
+      <p>Drink for advantage on saves against poison for one hour. Undead and constructs gain no benefit.</p>
+      <footer>50 gp<span>Negligible weight</span></footer>
+    </article>
     <article id="arrows" data-kind="ammunition" data-name="Arrows" data-price="1" data-weight="1">
       <small>Ammunition</small>
       <h3>Arrows</h3>
@@ -41,12 +95,82 @@
       <p>Longbow · Shortbow</p>
       <footer>1 gp<span>1 lb</span></footer>
     </article>
+    <article id="backpack" data-kind="container" data-name="Backpack" data-price="2" data-weight="5">
+      <small>Container</small>
+      <h3>Backpack</h3>
+      <b><code>backpack</code><br>30 lb capacity · 1 ft³</b>
+      <p>Stow gear inside and strap bulky items like a bedroll to the outside.</p>
+      <footer>2 gp<span>5 lb</span></footer>
+    </article>
+    <article id="bagpipes" data-kind="tool" data-name="Bagpipes" data-price="30" data-weight="6">
+      <small>Tool</small>
+      <h3>Bagpipes</h3>
+      <b><code>bagpipes</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>30 gp<span>6 lb</span></footer>
+    </article>
+    <article id="ball-bearings" data-kind="adventuring-gear" data-name="Ball bearings (bag of 1,000)" data-price="1" data-weight="2">
+      <small>Adventuring gear</small>
+      <h3>Ball bearings (bag of 1,000)</h3>
+      <b><code>ball-bearings</code><br>Bundle of 1000</b>
+      <p>Scatter over a level 10 ft square. Cross at half speed or make a DC 10 Dexterity save to avoid falling prone.</p>
+      <footer>1 gp<span>2 lb</span></footer>
+    </article>
+    <article id="barrel" data-kind="container" data-name="Barrel" data-price="2" data-weight="70">
+      <small>Container</small>
+      <h3>Barrel</h3>
+      <b><code>barrel</code><br>4 ft³ · 320 pints</b>
+      <p>Holds 40 gallons of liquid or 4 cubic feet of dry goods.</p>
+      <footer>2 gp<span>70 lb</span></footer>
+    </article>
+    <article id="basket" data-kind="container" data-name="Basket" data-price="0.4" data-weight="2">
+      <small>Container</small>
+      <h3>Basket</h3>
+      <b><code>basket</code><br>40 lb capacity · 2 ft³</b>
+      <p>Carry up to 40 lb within 2 cubic feet.</p>
+      <footer>4 sp<span>2 lb</span></footer>
+    </article>
     <article id="battleaxe" data-kind="weapon" data-name="Battleaxe" data-price="10" data-weight="4">
       <small>martial melee</small>
       <h3>Battleaxe</h3>
       <b>1d8 / 1d10 slashing</b>
       <p>Versatile</p>
       <footer>10 gp<span>4 lb</span></footer>
+    </article>
+    <article id="bedroll" data-kind="adventuring-gear" data-name="Bedroll" data-price="1" data-weight="7">
+      <small>Adventuring gear</small>
+      <h3>Bedroll</h3>
+      <b><code>bedroll</code></b>
+      <p>Unroll for a sleeping surface in camp.</p>
+      <footer>1 gp<span>7 lb</span></footer>
+    </article>
+    <article id="bell" data-kind="adventuring-gear" data-name="Bell" data-price="1" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Bell</h3>
+      <b><code>bell</code></b>
+      <p>Ring by hand or rig a simple alarm with string.</p>
+      <footer>1 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="blanket" data-kind="adventuring-gear" data-name="Blanket" data-price="0.5" data-weight="3">
+      <small>Adventuring gear</small>
+      <h3>Blanket</h3>
+      <b><code>blanket</code></b>
+      <p>Wrap up for warmth at rest.</p>
+      <footer>5 sp<span>3 lb</span></footer>
+    </article>
+    <article id="block-and-tackle" data-kind="adventuring-gear" data-name="Block and tackle" data-price="1" data-weight="5">
+      <small>Adventuring gear</small>
+      <h3>Block and tackle</h3>
+      <b><code>block-and-tackle</code></b>
+      <p>Rig the pulleys to lift four times your normal lifting limit.</p>
+      <footer>1 gp<span>5 lb</span></footer>
+    </article>
+    <article id="block-of-incense" data-kind="adventuring-gear" data-name="Block of incense" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>Block of incense</h3>
+      <b><code>block-of-incense</code></b>
+      <p>Burn for fragrant smoke during rites.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
     </article>
     <article id="blowgun" data-kind="weapon" data-name="Blowgun" data-price="10" data-weight="1">
       <small>martial ranged</small>
@@ -62,12 +186,110 @@
       <p>Blowgun</p>
       <footer>1 gp<span>1 lb</span></footer>
     </article>
+    <article id="book" data-kind="adventuring-gear" data-name="Book" data-price="25" data-weight="5">
+      <small>Adventuring gear</small>
+      <h3>Book</h3>
+      <b><code>book</code></b>
+      <p>A bound volume of lore, drawings or written observations.</p>
+      <footer>25 gp<span>5 lb</span></footer>
+    </article>
+    <article id="glass-bottle" data-kind="container" data-name="Bottle, glass" data-price="2" data-weight="2">
+      <small>Container</small>
+      <h3>Bottle, glass</h3>
+      <b><code>glass-bottle</code><br>1.5 pints</b>
+      <p>Holds 1½ pints of liquid.</p>
+      <footer>2 gp<span>2 lb</span></footer>
+    </article>
     <article id="breastplate" data-kind="armor" data-name="Breastplate" data-price="400" data-weight="20">
       <small>medium armor</small>
       <h3>Breastplate</h3>
       <b>AC 14 + Dex (max +2)</b>
       <p>Put on in 5 min, remove in 1 min</p>
       <footer>400 gp<span>20 lb</span></footer>
+    </article>
+    <article id="brewers-supplies" data-kind="tool" data-name="Brewer&#x27;s Supplies" data-price="20" data-weight="9">
+      <small>Tool</small>
+      <h3>Brewer&#x27;s Supplies</h3>
+      <b><code>brewers-supplies</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>20 gp<span>9 lb</span></footer>
+    </article>
+    <article id="bucket" data-kind="container" data-name="Bucket" data-price="0.05" data-weight="2">
+      <small>Container</small>
+      <h3>Bucket</h3>
+      <b><code>bucket</code><br>0.5 ft³ · 24 pints</b>
+      <p>Holds 3 gallons of liquid or half a cubic foot of dry goods.</p>
+      <footer>5 cp<span>2 lb</span></footer>
+    </article>
+    <article id="burglars-pack" data-kind="pack" data-name="Burglar&#x27;s Pack" data-price="16" data-weight="47.5">
+      <small>Equipment pack</small>
+      <h3>Burglar&#x27;s Pack</h3>
+      <b><code>burglars-pack</code><br>14 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Backpack</li><li>1 × Ball bearings (bag of 1,000)</li><li>1 × String (10 feet)</li><li>1 × Bell</li><li>5 × Candle</li><li>1 × Crowbar</li><li>1 × Hammer</li><li>10 × Piton</li><li>1 × Lantern, hooded</li><li>2 × Oil (flask)</li><li>5 × Rations (1 day)</li><li>1 × Tinderbox</li><li>1 × Waterskin</li><li>1 × Rope, hempen (50 feet)</li></ul></details>
+      <footer>16 gp<span>47.5 lb</span></footer>
+    </article>
+    <article id="calligraphers-supplies" data-kind="tool" data-name="Calligrapher&#x27;s Supplies" data-price="10" data-weight="5">
+      <small>Tool</small>
+      <h3>Calligrapher&#x27;s Supplies</h3>
+      <b><code>calligraphers-supplies</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>10 gp<span>5 lb</span></footer>
+    </article>
+    <article id="caltrops" data-kind="adventuring-gear" data-name="Caltrops" data-price="1" data-weight="2">
+      <small>Adventuring gear</small>
+      <h3>Caltrops</h3>
+      <b><code>caltrops</code><br>Bundle of 20</b>
+      <p>Cover a 5 ft square. Move at half speed or save against DC 15 Dexterity. Failure stops movement, deals 1 piercing and slows walking by 10 ft until healed for at least 1 HP.</p>
+      <footer>1 gp<span>2 lb</span></footer>
+    </article>
+    <article id="candle" data-kind="adventuring-gear" data-name="Candle" data-price="0.01" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Candle</h3>
+      <b><code>candle</code></b>
+      <p>Burns for one hour with bright light out to 5 ft and dim light another 5 ft.</p>
+      <footer>1 cp<span>Negligible weight</span></footer>
+    </article>
+    <article id="carpenters-tools" data-kind="tool" data-name="Carpenter&#x27;s Tools" data-price="8" data-weight="6">
+      <small>Tool</small>
+      <h3>Carpenter&#x27;s Tools</h3>
+      <b><code>carpenters-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>8 gp<span>6 lb</span></footer>
+    </article>
+    <article id="cartographers-tools" data-kind="tool" data-name="Cartographer&#x27;s Tools" data-price="15" data-weight="6">
+      <small>Tool</small>
+      <h3>Cartographer&#x27;s Tools</h3>
+      <b><code>cartographers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>15 gp<span>6 lb</span></footer>
+    </article>
+    <article id="crossbow-bolt-case" data-kind="container" data-name="Case, crossbow bolt" data-price="1" data-weight="1">
+      <small>Container</small>
+      <h3>Case, crossbow bolt</h3>
+      <b><code>crossbow-bolt-case</code><br>20 crossbow bolts</b>
+      <p>Stores up to 20 crossbow bolts.</p>
+      <footer>1 gp<span>1 lb</span></footer>
+    </article>
+    <article id="map-or-scroll-case" data-kind="container" data-name="Case, map or scroll" data-price="1" data-weight="1">
+      <small>Container</small>
+      <h3>Case, map or scroll</h3>
+      <b><code>map-or-scroll-case</code><br>10 paper or 5 parchment</b>
+      <p>Protects 10 sheets of paper or 5 of parchment.</p>
+      <footer>1 gp<span>1 lb</span></footer>
+    </article>
+    <article id="censer" data-kind="adventuring-gear" data-name="Censer" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>Censer</h3>
+      <b><code>censer</code></b>
+      <p>Burn incense in this ceremonial vessel.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
+    </article>
+    <article id="chain" data-kind="adventuring-gear" data-name="Chain (10 feet)" data-price="5" data-weight="10">
+      <small>Adventuring gear</small>
+      <h3>Chain (10 feet)</h3>
+      <b><code>chain</code></b>
+      <p>A 10 ft length with 10 HP. Break it with a DC 20 Strength check.</p>
+      <footer>5 gp<span>10 lb</span></footer>
     </article>
     <article id="chain-mail" data-kind="armor" data-name="Chain Mail" data-price="75" data-weight="55">
       <small>heavy armor</small>
@@ -83,6 +305,27 @@
       <p>Put on in 5 min, remove in 1 min</p>
       <footer>50 gp<span>20 lb</span></footer>
     </article>
+    <article id="chalk" data-kind="adventuring-gear" data-name="Chalk (1 piece)" data-price="0.01" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Chalk (1 piece)</h3>
+      <b><code>chalk</code></b>
+      <p>Mark a route or leave a sign.</p>
+      <footer>1 cp<span>Negligible weight</span></footer>
+    </article>
+    <article id="chest" data-kind="container" data-name="Chest" data-price="5" data-weight="25">
+      <small>Container</small>
+      <h3>Chest</h3>
+      <b><code>chest</code><br>300 lb capacity · 12 ft³</b>
+      <p>Holds up to 300 lb within 12 cubic feet.</p>
+      <footer>5 gp<span>25 lb</span></footer>
+    </article>
+    <article id="climbers-kit" data-kind="adventuring-gear" data-name="Climber&#x27;s Kit" data-price="25" data-weight="12">
+      <small>Adventuring gear</small>
+      <h3>Climber&#x27;s Kit</h3>
+      <b><code>climbers-kit</code></b>
+      <p>Anchor as an action. Limit a fall to 25 ft and stay within 25 ft of the anchor until you release it.</p>
+      <footer>25 gp<span>12 lb</span></footer>
+    </article>
     <article id="club" data-kind="weapon" data-name="Club" data-price="0.1" data-weight="2">
       <small>simple melee</small>
       <h3>Club</h3>
@@ -90,12 +333,54 @@
       <p>Light</p>
       <footer>1 sp<span>2 lb</span></footer>
     </article>
+    <article id="cobblers-tools" data-kind="tool" data-name="Cobbler&#x27;s Tools" data-price="5" data-weight="5">
+      <small>Tool</small>
+      <h3>Cobbler&#x27;s Tools</h3>
+      <b><code>cobblers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>5 gp<span>5 lb</span></footer>
+    </article>
+    <article id="component-pouch" data-kind="spellcasting-focus" data-name="Component Pouch" data-price="25" data-weight="2">
+      <small>Spellcasting focus</small>
+      <h3>Component Pouch</h3>
+      <b><code>component-pouch</code></b>
+      <p>Supplies ordinary material components without a listed cost that a spell does not consume.</p>
+      <footer>25 gp<span>2 lb</span></footer>
+    </article>
+    <article id="cooks-utensils" data-kind="tool" data-name="Cook&#x27;s utensils" data-price="1" data-weight="8">
+      <small>Tool</small>
+      <h3>Cook&#x27;s utensils</h3>
+      <b><code>cooks-utensils</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>1 gp<span>8 lb</span></footer>
+    </article>
+    <article id="costume" data-kind="adventuring-gear" data-name="Costume" data-price="5" data-weight="4">
+      <small>Adventuring gear</small>
+      <h3>Costume</h3>
+      <b><code>costume</code></b>
+      <p>Stage clothes for a performance.</p>
+      <footer>5 gp<span>4 lb</span></footer>
+    </article>
     <article id="crossbow-bolts" data-kind="ammunition" data-name="Crossbow Bolts" data-price="1" data-weight="1.5">
       <small>Ammunition</small>
       <h3>Crossbow Bolts</h3>
       <b>Bundle of 20</b>
       <p>Hand Crossbow · Heavy Crossbow · Light Crossbow</p>
       <footer>1 gp<span>1.5 lb</span></footer>
+    </article>
+    <article id="crowbar" data-kind="adventuring-gear" data-name="Crowbar" data-price="2" data-weight="5">
+      <small>Adventuring gear</small>
+      <h3>Crowbar</h3>
+      <b><code>crowbar</code></b>
+      <p>Gain advantage on Strength checks when leverage helps.</p>
+      <footer>2 gp<span>5 lb</span></footer>
+    </article>
+    <article id="crystal" data-kind="spellcasting-focus" data-name="Crystal" data-price="10" data-weight="1">
+      <small>Spellcasting focus</small>
+      <h3>Crystal</h3>
+      <b><code>crystal</code></b>
+      <p>Sorcerers, warlocks and wizards may use this arcane focus.</p>
+      <footer>10 gp<span>1 lb</span></footer>
     </article>
     <article id="dagger" data-kind="weapon" data-name="Dagger" data-price="2" data-weight="1">
       <small>simple melee</small>
@@ -111,6 +396,83 @@
       <p>Finesse · Thrown · 20/60 ft</p>
       <footer>5 cp<span>0.25 lb</span></footer>
     </article>
+    <article id="dice-set" data-kind="tool" data-name="Dice Set" data-price="0.1" data-weight="0">
+      <small>Tool</small>
+      <h3>Dice Set</h3>
+      <b><code>dice-set</code><br>Gaming set</b>
+      <p>Training adds proficiency to checks for games played with this set.</p>
+      <footer>1 sp<span>Negligible weight</span></footer>
+    </article>
+    <article id="diplomats-pack" data-kind="pack" data-name="Diplomat&#x27;s Pack" data-price="39" data-weight="36">
+      <small>Equipment pack</small>
+      <h3>Diplomat&#x27;s Pack</h3>
+      <b><code>diplomats-pack</code><br>11 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Chest</li><li>2 × Case, map or scroll</li><li>1 × Fine Clothes</li><li>1 × Ink (1 ounce bottle)</li><li>1 × Ink pen</li><li>1 × Lamp</li><li>2 × Oil (flask)</li><li>5 × Paper (one sheet)</li><li>1 × Perfume (vial)</li><li>1 × Sealing wax</li><li>1 × Soap</li></ul></details>
+      <footer>39 gp<span>36 lb</span></footer>
+    </article>
+    <article id="disguise-kit" data-kind="tool" data-name="Disguise Kit" data-price="25" data-weight="3">
+      <small>Tool</small>
+      <h3>Disguise Kit</h3>
+      <b><code>disguise-kit</code></b>
+      <p>Training adds proficiency to checks to make visual disguises.</p>
+      <footer>25 gp<span>3 lb</span></footer>
+    </article>
+    <article id="drum" data-kind="tool" data-name="Drum" data-price="6" data-weight="3">
+      <small>Tool</small>
+      <h3>Drum</h3>
+      <b><code>drum</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>6 gp<span>3 lb</span></footer>
+    </article>
+    <article id="dulcimer" data-kind="tool" data-name="Dulcimer" data-price="25" data-weight="10">
+      <small>Tool</small>
+      <h3>Dulcimer</h3>
+      <b><code>dulcimer</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>25 gp<span>10 lb</span></footer>
+    </article>
+    <article id="dungeoneers-pack" data-kind="pack" data-name="Dungeoneer&#x27;s Pack" data-price="12" data-weight="61.5">
+      <small>Equipment pack</small>
+      <h3>Dungeoneer&#x27;s Pack</h3>
+      <b><code>dungeoneers-pack</code><br>9 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Backpack</li><li>1 × Crowbar</li><li>1 × Hammer</li><li>10 × Piton</li><li>10 × Torch</li><li>1 × Tinderbox</li><li>10 × Rations (1 day)</li><li>1 × Waterskin</li><li>1 × Rope, hempen (50 feet)</li></ul></details>
+      <footer>12 gp<span>61.5 lb</span></footer>
+    </article>
+    <article id="emblem" data-kind="spellcasting-focus" data-name="Emblem" data-price="5" data-weight="0">
+      <small>Spellcasting focus</small>
+      <h3>Emblem</h3>
+      <b><code>emblem</code></b>
+      <p>A cleric or paladin can hold this symbol, wear it visibly or display it on a shield.</p>
+      <footer>5 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="entertainers-pack" data-kind="pack" data-name="Entertainer&#x27;s Pack" data-price="40" data-weight="38">
+      <small>Equipment pack</small>
+      <h3>Entertainer&#x27;s Pack</h3>
+      <b><code>entertainers-pack</code><br>7 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Backpack</li><li>1 × Bedroll</li><li>2 × Costume</li><li>5 × Candle</li><li>5 × Rations (1 day)</li><li>1 × Waterskin</li><li>1 × Disguise Kit</li></ul></details>
+      <footer>40 gp<span>38 lb</span></footer>
+    </article>
+    <article id="explorers-pack" data-kind="pack" data-name="Explorer&#x27;s Pack" data-price="10" data-weight="59">
+      <small>Equipment pack</small>
+      <h3>Explorer&#x27;s Pack</h3>
+      <b><code>explorers-pack</code><br>8 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Backpack</li><li>1 × Bedroll</li><li>1 × Mess Kit</li><li>1 × Tinderbox</li><li>10 × Torch</li><li>10 × Rations (1 day)</li><li>1 × Waterskin</li><li>1 × Rope, hempen (50 feet)</li></ul></details>
+      <footer>10 gp<span>59 lb</span></footer>
+    </article>
+    <article id="fine-clothes" data-kind="adventuring-gear" data-name="Fine Clothes" data-price="15" data-weight="6">
+      <small>Adventuring gear</small>
+      <h3>Fine Clothes</h3>
+      <b><code>fine-clothes</code></b>
+      <p>Formal attire for court or a gala.</p>
+      <footer>15 gp<span>6 lb</span></footer>
+    </article>
+    <article id="fishing-tackle" data-kind="adventuring-gear" data-name="Fishing tackle" data-price="1" data-weight="4">
+      <small>Adventuring gear</small>
+      <h3>Fishing tackle</h3>
+      <b><code>fishing-tackle</code></b>
+      <p>Includes line, hooks, corks, weights, lures, a rod and a narrow net.</p>
+      <footer>1 gp<span>4 lb</span></footer>
+    </article>
     <article id="flail" data-kind="weapon" data-name="Flail" data-price="10" data-weight="2">
       <small>martial melee</small>
       <h3>Flail</h3>
@@ -118,12 +480,47 @@
       <p>No special properties</p>
       <footer>10 gp<span>2 lb</span></footer>
     </article>
+    <article id="flask" data-kind="container" data-name="Flask or tankard" data-price="0.02" data-weight="1">
+      <small>Container</small>
+      <h3>Flask or tankard</h3>
+      <b><code>flask</code><br>1 pint</b>
+      <p>Holds one pint of liquid.</p>
+      <footer>2 cp<span>1 lb</span></footer>
+    </article>
+    <article id="flute" data-kind="tool" data-name="Flute" data-price="2" data-weight="1">
+      <small>Tool</small>
+      <h3>Flute</h3>
+      <b><code>flute</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>2 gp<span>1 lb</span></footer>
+    </article>
+    <article id="forgery-kit" data-kind="tool" data-name="Forgery Kit" data-price="15" data-weight="5">
+      <small>Tool</small>
+      <h3>Forgery Kit</h3>
+      <b><code>forgery-kit</code></b>
+      <p>Training adds proficiency to checks to imitate physical documents.</p>
+      <footer>15 gp<span>5 lb</span></footer>
+    </article>
     <article id="glaive" data-kind="weapon" data-name="Glaive" data-price="20" data-weight="6">
       <small>martial melee</small>
       <h3>Glaive</h3>
       <b>1d10 slashing</b>
       <p>Heavy · Reach · Two-handed</p>
       <footer>20 gp<span>6 lb</span></footer>
+    </article>
+    <article id="glassblowers-tools" data-kind="tool" data-name="Glassblower&#x27;s Tools" data-price="30" data-weight="5">
+      <small>Tool</small>
+      <h3>Glassblower&#x27;s Tools</h3>
+      <b><code>glassblowers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>30 gp<span>5 lb</span></footer>
+    </article>
+    <article id="grappling-hook" data-kind="adventuring-gear" data-name="Grappling hook" data-price="2" data-weight="4">
+      <small>Adventuring gear</small>
+      <h3>Grappling hook</h3>
+      <b><code>grappling-hook</code></b>
+      <p>Fasten a line to a ledge or other suitable anchor.</p>
+      <footer>2 gp<span>4 lb</span></footer>
     </article>
     <article id="greataxe" data-kind="weapon" data-name="Greataxe" data-price="30" data-weight="7">
       <small>martial melee</small>
@@ -160,6 +557,20 @@
       <p>Stealth disadvantage · Put on in 5 min, remove in 1 min</p>
       <footer>750 gp<span>40 lb</span></footer>
     </article>
+    <article id="hammer" data-kind="adventuring-gear" data-name="Hammer" data-price="1" data-weight="3">
+      <small>Adventuring gear</small>
+      <h3>Hammer</h3>
+      <b><code>hammer</code></b>
+      <p>Drive pitons and stakes.</p>
+      <footer>1 gp<span>3 lb</span></footer>
+    </article>
+    <article id="sledgehammer" data-kind="adventuring-gear" data-name="Hammer, sledge" data-price="2" data-weight="10">
+      <small>Adventuring gear</small>
+      <h3>Hammer, sledge</h3>
+      <b><code>sledgehammer</code></b>
+      <p>Swing a heavy head to break hard materials.</p>
+      <footer>2 gp<span>10 lb</span></footer>
+    </article>
     <article id="hand-crossbow" data-kind="weapon" data-name="Hand Crossbow" data-price="75" data-weight="3">
       <small>martial ranged</small>
       <h3>Hand Crossbow</h3>
@@ -174,12 +585,26 @@
       <p>Light · Thrown · 20/60 ft</p>
       <footer>5 gp<span>2 lb</span></footer>
     </article>
+    <article id="healers-kit" data-kind="adventuring-gear" data-name="Healer&#x27;s Kit" data-price="5" data-weight="3">
+      <small>Adventuring gear</small>
+      <h3>Healer&#x27;s Kit</h3>
+      <b><code>healers-kit</code><br>10 uses</b>
+      <p>Spend a use as an action to stabilize a creature at 0 HP without a Medicine check.</p>
+      <footer>5 gp<span>3 lb</span></footer>
+    </article>
     <article id="heavy-crossbow" data-kind="weapon" data-name="Heavy Crossbow" data-price="50" data-weight="18">
       <small>martial ranged</small>
       <h3>Heavy Crossbow</h3>
       <b>1d10 piercing</b>
       <p>Heavy · Loading · Two-handed · 100/400 ft · Crossbow Bolts</p>
       <footer>50 gp<span>18 lb</span></footer>
+    </article>
+    <article id="herbalism-kit" data-kind="tool" data-name="Herbalism Kit" data-price="5" data-weight="3">
+      <small>Tool</small>
+      <h3>Herbalism Kit</h3>
+      <b><code>herbalism-kit</code></b>
+      <p>Training helps identify and use herbs and is required to make antitoxin or healing potions.</p>
+      <footer>5 gp<span>3 lb</span></footer>
     </article>
     <article id="hide-armor" data-kind="armor" data-name="Hide Armor" data-price="10" data-weight="12">
       <small>medium armor</small>
@@ -188,12 +613,89 @@
       <p>Put on in 5 min, remove in 1 min</p>
       <footer>10 gp<span>12 lb</span></footer>
     </article>
+    <article id="holy-water" data-kind="adventuring-gear" data-name="Holy water (flask)" data-price="25" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Holy water (flask)</h3>
+      <b><code>holy-water</code></b>
+      <p>Splash within 5 ft or throw up to 20 ft. An improvised ranged hit deals 2d6 radiant to a fiend or undead.</p>
+      <footer>25 gp<span>1 lb</span></footer>
+    </article>
+    <article id="horn" data-kind="tool" data-name="Horn" data-price="3" data-weight="2">
+      <small>Tool</small>
+      <h3>Horn</h3>
+      <b><code>horn</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>3 gp<span>2 lb</span></footer>
+    </article>
+    <article id="hourglass" data-kind="adventuring-gear" data-name="Hourglass" data-price="25" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Hourglass</h3>
+      <b><code>hourglass</code></b>
+      <p>Measure an hour as sand runs between chambers.</p>
+      <footer>25 gp<span>1 lb</span></footer>
+    </article>
+    <article id="hunting-trap" data-kind="adventuring-gear" data-name="Hunting trap" data-price="5" data-weight="25">
+      <small>Adventuring gear</small>
+      <h3>Hunting trap</h3>
+      <b><code>hunting-trap</code></b>
+      <p>Set and tether the jaws. A failed DC 13 Dexterity save deals 1d4 piercing and stops movement. Escape takes a DC 13 Strength action, with 1 piercing per failure.</p>
+      <footer>5 gp<span>25 lb</span></footer>
+    </article>
+    <article id="ink" data-kind="adventuring-gear" data-name="Ink (1 ounce bottle)" data-price="10" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Ink (1 ounce bottle)</h3>
+      <b><code>ink</code></b>
+      <p>A one-ounce bottle for writing or drawing.</p>
+      <footer>10 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="ink-pen" data-kind="adventuring-gear" data-name="Ink pen" data-price="0.02" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Ink pen</h3>
+      <b><code>ink-pen</code></b>
+      <p>Dip in ink to write.</p>
+      <footer>2 cp<span>Negligible weight</span></footer>
+    </article>
+    <article id="iron-spikes" data-kind="adventuring-gear" data-name="Iron spikes" data-price="1" data-weight="5">
+      <small>Adventuring gear</small>
+      <h3>Iron spikes</h3>
+      <b><code>iron-spikes</code><br>Bundle of 10</b>
+      <p>Drive into a surface to secure or wedge objects.</p>
+      <footer>1 gp<span>5 lb</span></footer>
+    </article>
     <article id="javelin" data-kind="weapon" data-name="Javelin" data-price="0.5" data-weight="2">
       <small>simple melee</small>
       <h3>Javelin</h3>
       <b>1d6 piercing</b>
       <p>Thrown · 30/120 ft</p>
       <footer>5 sp<span>2 lb</span></footer>
+    </article>
+    <article id="jewelers-tools" data-kind="tool" data-name="Jeweler&#x27;s Tools" data-price="25" data-weight="2">
+      <small>Tool</small>
+      <h3>Jeweler&#x27;s Tools</h3>
+      <b><code>jewelers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>25 gp<span>2 lb</span></footer>
+    </article>
+    <article id="jug" data-kind="container" data-name="Jug" data-price="0.02" data-weight="4">
+      <small>Container</small>
+      <h3>Jug</h3>
+      <b><code>jug</code><br>8 pints</b>
+      <p>Holds one gallon of liquid.</p>
+      <footer>2 cp<span>4 lb</span></footer>
+    </article>
+    <article id="ladder" data-kind="adventuring-gear" data-name="Ladder (10-foot)" data-price="0.1" data-weight="25">
+      <small>Adventuring gear</small>
+      <h3>Ladder (10-foot)</h3>
+      <b><code>ladder</code></b>
+      <p>Reach a ledge with this 10 ft ladder.</p>
+      <footer>1 sp<span>25 lb</span></footer>
+    </article>
+    <article id="lamp" data-kind="adventuring-gear" data-name="Lamp" data-price="0.5" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Lamp</h3>
+      <b><code>lamp</code></b>
+      <p>One pint of oil burns for 6 hours. Bright light extends 15 ft and dim light another 30 ft.</p>
+      <footer>5 sp<span>1 lb</span></footer>
     </article>
     <article id="lance" data-kind="weapon" data-name="Lance" data-price="10" data-weight="6">
       <small>martial melee</small>
@@ -202,12 +704,33 @@
       <p>Reach · Two hands on foot, disadvantage within 5 ft</p>
       <footer>10 gp<span>6 lb</span></footer>
     </article>
+    <article id="bullseye-lantern" data-kind="adventuring-gear" data-name="Lantern, bullseye" data-price="10" data-weight="2">
+      <small>Adventuring gear</small>
+      <h3>Lantern, bullseye</h3>
+      <b><code>bullseye-lantern</code></b>
+      <p>One pint of oil burns for 6 hours. A 60 ft bright cone extends another 60 ft in dim light.</p>
+      <footer>10 gp<span>2 lb</span></footer>
+    </article>
+    <article id="hooded-lantern" data-kind="adventuring-gear" data-name="Lantern, hooded" data-price="5" data-weight="2">
+      <small>Adventuring gear</small>
+      <h3>Lantern, hooded</h3>
+      <b><code>hooded-lantern</code></b>
+      <p>One pint of oil burns for 6 hours. Light is bright for 30 ft and dim another 30 ft. Lower the hood as an action for 5 ft of dim light only.</p>
+      <footer>5 gp<span>2 lb</span></footer>
+    </article>
     <article id="leather-armor" data-kind="armor" data-name="Leather Armor" data-price="10" data-weight="10">
       <small>light armor</small>
       <h3>Leather Armor</h3>
       <b>AC 11 + Dex</b>
       <p>Put on in 1 min, remove in 1 min</p>
       <footer>10 gp<span>10 lb</span></footer>
+    </article>
+    <article id="leatherworkers-tools" data-kind="tool" data-name="Leatherworker&#x27;s Tools" data-price="5" data-weight="5">
+      <small>Tool</small>
+      <h3>Leatherworker&#x27;s Tools</h3>
+      <b><code>leatherworkers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>5 gp<span>5 lb</span></footer>
     </article>
     <article id="light-crossbow" data-kind="weapon" data-name="Light Crossbow" data-price="25" data-weight="5">
       <small>simple ranged</small>
@@ -223,6 +746,20 @@
       <p>Light · Thrown · 20/60 ft</p>
       <footer>2 gp<span>2 lb</span></footer>
     </article>
+    <article id="little-bag-of-sand" data-kind="adventuring-gear" data-name="Little bag of sand" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>Little bag of sand</h3>
+      <b><code>little-bag-of-sand</code></b>
+      <p>Sprinkle sand on fresh ink to help blot it.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
+    </article>
+    <article id="lock" data-kind="adventuring-gear" data-name="Lock" data-price="10" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Lock</h3>
+      <b><code>lock</code></b>
+      <p>Includes a key. A trained user can pick a standard lock with thieves’ tools and a DC 15 Dexterity check.</p>
+      <footer>10 gp<span>1 lb</span></footer>
+    </article>
     <article id="longbow" data-kind="weapon" data-name="Longbow" data-price="50" data-weight="2">
       <small>martial ranged</small>
       <h3>Longbow</h3>
@@ -237,12 +774,47 @@
       <p>Versatile</p>
       <footer>15 gp<span>3 lb</span></footer>
     </article>
+    <article id="lute" data-kind="tool" data-name="Lute" data-price="35" data-weight="2">
+      <small>Tool</small>
+      <h3>Lute</h3>
+      <b><code>lute</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>35 gp<span>2 lb</span></footer>
+    </article>
+    <article id="lyre" data-kind="tool" data-name="Lyre" data-price="30" data-weight="2">
+      <small>Tool</small>
+      <h3>Lyre</h3>
+      <b><code>lyre</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>30 gp<span>2 lb</span></footer>
+    </article>
     <article id="mace" data-kind="weapon" data-name="Mace" data-price="5" data-weight="4">
       <small>simple melee</small>
       <h3>Mace</h3>
       <b>1d6 bludgeoning</b>
       <p>No special properties</p>
       <footer>5 gp<span>4 lb</span></footer>
+    </article>
+    <article id="magnifying-glass" data-kind="adventuring-gear" data-name="Magnifying glass" data-price="100" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Magnifying glass</h3>
+      <b><code>magnifying-glass</code></b>
+      <p>Gain advantage on checks to inspect small, detailed objects. Focus sunlight on tinder for 5 minutes to light it.</p>
+      <footer>100 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="manacles" data-kind="adventuring-gear" data-name="Manacles" data-price="2" data-weight="6">
+      <small>Adventuring gear</small>
+      <h3>Manacles</h3>
+      <b><code>manacles</code></b>
+      <p>Bind a Small or Medium creature. Escape with DC 20 Dexterity, break with DC 20 Strength, or pick with trained thieves’ tools at DC 15 Dexterity. Has 15 HP.</p>
+      <footer>2 gp<span>6 lb</span></footer>
+    </article>
+    <article id="masons-tools" data-kind="tool" data-name="Mason&#x27;s Tools" data-price="10" data-weight="8">
+      <small>Tool</small>
+      <h3>Mason&#x27;s Tools</h3>
+      <b><code>masons-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>10 gp<span>8 lb</span></footer>
     </article>
     <article id="maul" data-kind="weapon" data-name="Maul" data-price="10" data-weight="10">
       <small>martial melee</small>
@@ -251,12 +823,33 @@
       <p>Heavy · Two-handed</p>
       <footer>10 gp<span>10 lb</span></footer>
     </article>
+    <article id="mess-kit" data-kind="adventuring-gear" data-name="Mess Kit" data-price="0.2" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Mess Kit</h3>
+      <b><code>mess-kit</code></b>
+      <p>A tin box opens into a pan and a plate or bowl and carries utensils.</p>
+      <footer>2 sp<span>1 lb</span></footer>
+    </article>
+    <article id="steel-mirror" data-kind="adventuring-gear" data-name="Mirror, steel" data-price="5" data-weight="0.5">
+      <small>Adventuring gear</small>
+      <h3>Mirror, steel</h3>
+      <b><code>steel-mirror</code></b>
+      <p>Reflect light or peer around corners.</p>
+      <footer>5 gp<span>0.5 lb</span></footer>
+    </article>
     <article id="morningstar" data-kind="weapon" data-name="Morningstar" data-price="15" data-weight="4">
       <small>martial melee</small>
       <h3>Morningstar</h3>
       <b>1d8 piercing</b>
       <p>No special properties</p>
       <footer>15 gp<span>4 lb</span></footer>
+    </article>
+    <article id="navigator-tools" data-kind="tool" data-name="Navigator&#x27;s Tools" data-price="25" data-weight="2">
+      <small>Tool</small>
+      <h3>Navigator&#x27;s Tools</h3>
+      <b><code>navigator-tools</code></b>
+      <p>Training adds proficiency to navigation checks and helps chart a course at sea.</p>
+      <footer>25 gp<span>2 lb</span></footer>
     </article>
     <article id="net" data-kind="weapon" data-name="Net" data-price="1" data-weight="3">
       <small>martial ranged</small>
@@ -265,12 +858,68 @@
       <p>Thrown · 5/15 ft · Large or smaller creatures with a solid form only</p>
       <footer>1 gp<span>3 lb</span></footer>
     </article>
+    <article id="oil" data-kind="adventuring-gear" data-name="Oil (flask)" data-price="0.1" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Oil (flask)</h3>
+      <b><code>oil</code></b>
+      <p>A pint fuels a lamp or lantern. A coated target takes 5 extra fire damage if ignited within a minute. A burning 5 ft square lasts two rounds and deals 5 fire at most once per turn.</p>
+      <footer>1 sp<span>1 lb</span></footer>
+    </article>
+    <article id="orb" data-kind="spellcasting-focus" data-name="Orb" data-price="20" data-weight="3">
+      <small>Spellcasting focus</small>
+      <h3>Orb</h3>
+      <b><code>orb</code></b>
+      <p>Sorcerers, warlocks and wizards may use this arcane focus.</p>
+      <footer>20 gp<span>3 lb</span></footer>
+    </article>
     <article id="padded-armor" data-kind="armor" data-name="Padded Armor" data-price="5" data-weight="8">
       <small>light armor</small>
       <h3>Padded Armor</h3>
       <b>AC 11 + Dex</b>
       <p>Stealth disadvantage · Put on in 1 min, remove in 1 min</p>
       <footer>5 gp<span>8 lb</span></footer>
+    </article>
+    <article id="painters-supplies" data-kind="tool" data-name="Painter&#x27;s Supplies" data-price="10" data-weight="5">
+      <small>Tool</small>
+      <h3>Painter&#x27;s Supplies</h3>
+      <b><code>painters-supplies</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>10 gp<span>5 lb</span></footer>
+    </article>
+    <article id="pan-flute" data-kind="tool" data-name="Pan flute" data-price="12" data-weight="2">
+      <small>Tool</small>
+      <h3>Pan flute</h3>
+      <b><code>pan-flute</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>12 gp<span>2 lb</span></footer>
+    </article>
+    <article id="paper" data-kind="adventuring-gear" data-name="Paper (one sheet)" data-price="0.2" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Paper (one sheet)</h3>
+      <b><code>paper</code></b>
+      <p>One sheet for a letter or map.</p>
+      <footer>2 sp<span>Negligible weight</span></footer>
+    </article>
+    <article id="parchment" data-kind="adventuring-gear" data-name="Parchment (one sheet)" data-price="0.1" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Parchment (one sheet)</h3>
+      <b><code>parchment</code></b>
+      <p>One sheet for a durable written record.</p>
+      <footer>1 sp<span>Negligible weight</span></footer>
+    </article>
+    <article id="perfume" data-kind="adventuring-gear" data-name="Perfume (vial)" data-price="5" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Perfume (vial)</h3>
+      <b><code>perfume</code></b>
+      <p>Apply fragrance from a vial.</p>
+      <footer>5 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="miners-pick" data-kind="adventuring-gear" data-name="Pick, miner&#x27;s" data-price="2" data-weight="10">
+      <small>Adventuring gear</small>
+      <h3>Pick, miner&#x27;s</h3>
+      <b><code>miners-pick</code></b>
+      <p>Break rock and extract ore.</p>
+      <footer>2 gp<span>10 lb</span></footer>
     </article>
     <article id="pike" data-kind="weapon" data-name="Pike" data-price="5" data-weight="18">
       <small>martial melee</small>
@@ -279,12 +928,82 @@
       <p>Heavy · Reach · Two-handed</p>
       <footer>5 gp<span>18 lb</span></footer>
     </article>
+    <article id="piton" data-kind="adventuring-gear" data-name="Piton" data-price="0.05" data-weight="0.25">
+      <small>Adventuring gear</small>
+      <h3>Piton</h3>
+      <b><code>piton</code></b>
+      <p>Hammer this metal anchor into a crack.</p>
+      <footer>5 cp<span>0.25 lb</span></footer>
+    </article>
     <article id="plate-armor" data-kind="armor" data-name="Plate Armor" data-price="1500" data-weight="65">
       <small>heavy armor</small>
       <h3>Plate Armor</h3>
       <b>AC 18</b>
       <p>Str 15 · Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
       <footer>1,500 gp<span>65 lb</span></footer>
+    </article>
+    <article id="playing-card-set" data-kind="tool" data-name="Playing Card Set" data-price="0.5" data-weight="0">
+      <small>Tool</small>
+      <h3>Playing Card Set</h3>
+      <b><code>playing-card-set</code><br>Gaming set</b>
+      <p>Training adds proficiency to checks for games played with this set.</p>
+      <footer>5 sp<span>Negligible weight</span></footer>
+    </article>
+    <article id="poison-basic" data-kind="adventuring-gear" data-name="Poison, basic (vial)" data-price="100" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Poison, basic (vial)</h3>
+      <b><code>poison-basic</code></b>
+      <p>Coat one slashing or piercing weapon or up to three pieces of ammunition as an action. For one minute a hit forces a DC 10 Constitution save against 1d4 poison.</p>
+      <footer>100 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="poisoners-kit" data-kind="tool" data-name="Poisoner&#x27;s Kit" data-price="50" data-weight="2">
+      <small>Tool</small>
+      <h3>Poisoner&#x27;s Kit</h3>
+      <b><code>poisoners-kit</code></b>
+      <p>Training adds proficiency to checks to craft or use poisons.</p>
+      <footer>50 gp<span>2 lb</span></footer>
+    </article>
+    <article id="pole" data-kind="adventuring-gear" data-name="Pole (10-foot)" data-price="0.05" data-weight="7">
+      <small>Adventuring gear</small>
+      <h3>Pole (10-foot)</h3>
+      <b><code>pole</code></b>
+      <p>Probe a surface from up to 10 ft away.</p>
+      <footer>5 cp<span>7 lb</span></footer>
+    </article>
+    <article id="pot" data-kind="container" data-name="Pot, iron" data-price="2" data-weight="10">
+      <small>Container</small>
+      <h3>Pot, iron</h3>
+      <b><code>pot</code><br>8 pints</b>
+      <p>Holds one gallon of liquid for cooking.</p>
+      <footer>2 gp<span>10 lb</span></footer>
+    </article>
+    <article id="potion-of-healing" data-kind="adventuring-gear" data-name="Potion of Healing" data-price="50" data-weight="0.5">
+      <small>Adventuring gear</small>
+      <h3>Potion of Healing</h3>
+      <b><code>potion-of-healing</code><br>Magical</b>
+      <p>Drink or administer as an action to restore 2d4 + 2 HP.</p>
+      <footer>50 gp<span>0.5 lb</span></footer>
+    </article>
+    <article id="potters-tools" data-kind="tool" data-name="Potter&#x27;s Tools" data-price="10" data-weight="3">
+      <small>Tool</small>
+      <h3>Potter&#x27;s Tools</h3>
+      <b><code>potters-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>10 gp<span>3 lb</span></footer>
+    </article>
+    <article id="pouch" data-kind="container" data-name="Pouch" data-price="0.5" data-weight="1">
+      <small>Container</small>
+      <h3>Pouch</h3>
+      <b><code>pouch</code><br>6 lb capacity · 0.2 ft³</b>
+      <p>Holds 6 lb within one fifth of a cubic foot.</p>
+      <footer>5 sp<span>1 lb</span></footer>
+    </article>
+    <article id="priests-pack" data-kind="pack" data-name="Priest&#x27;s Pack" data-price="19" data-weight="18">
+      <small>Equipment pack</small>
+      <h3>Priest&#x27;s Pack</h3>
+      <b><code>priests-pack</code><br>10 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Backpack</li><li>1 × Blanket</li><li>10 × Candle</li><li>1 × Tinderbox</li><li>2 × Rations (1 day)</li><li>1 × Waterskin</li><li>1 × Alms box</li><li>2 × Block of incense</li><li>1 × Censer</li><li>1 × Vestments</li></ul></details>
+      <footer>19 gp<span>18 lb</span></footer>
     </article>
     <article id="quarterstaff" data-kind="weapon" data-name="Quarterstaff" data-price="0.2" data-weight="4">
       <small>simple melee</small>
@@ -293,12 +1012,40 @@
       <p>Versatile</p>
       <footer>2 sp<span>4 lb</span></footer>
     </article>
+    <article id="quiver" data-kind="container" data-name="Quiver" data-price="1" data-weight="1">
+      <small>Container</small>
+      <h3>Quiver</h3>
+      <b><code>quiver</code><br>20 arrows</b>
+      <p>Carries 20 arrows.</p>
+      <footer>1 gp<span>1 lb</span></footer>
+    </article>
+    <article id="portable-ram" data-kind="adventuring-gear" data-name="Ram, portable" data-price="4" data-weight="35">
+      <small>Adventuring gear</small>
+      <h3>Ram, portable</h3>
+      <b><code>portable-ram</code></b>
+      <p>Gain +4 on Strength checks to break doors. A helper also grants advantage.</p>
+      <footer>4 gp<span>35 lb</span></footer>
+    </article>
     <article id="rapier" data-kind="weapon" data-name="Rapier" data-price="25" data-weight="2">
       <small>martial melee</small>
       <h3>Rapier</h3>
       <b>1d8 piercing</b>
       <p>Finesse</p>
       <footer>25 gp<span>2 lb</span></footer>
+    </article>
+    <article id="rations" data-kind="adventuring-gear" data-name="Rations (1 day)" data-price="0.5" data-weight="2">
+      <small>Adventuring gear</small>
+      <h3>Rations (1 day)</h3>
+      <b><code>rations</code></b>
+      <p>One day of preserved trail food.</p>
+      <footer>5 sp<span>2 lb</span></footer>
+    </article>
+    <article id="reliquary" data-kind="spellcasting-focus" data-name="Reliquary" data-price="5" data-weight="2">
+      <small>Spellcasting focus</small>
+      <h3>Reliquary</h3>
+      <b><code>reliquary</code></b>
+      <p>A cleric or paladin can hold this symbol, wear it visibly or display it on a shield.</p>
+      <footer>5 gp<span>2 lb</span></footer>
     </article>
     <article id="ring-mail" data-kind="armor" data-name="Ring Mail" data-price="30" data-weight="40">
       <small>heavy armor</small>
@@ -307,6 +1054,41 @@
       <p>Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
       <footer>30 gp<span>40 lb</span></footer>
     </article>
+    <article id="robes" data-kind="adventuring-gear" data-name="Robes" data-price="1" data-weight="4">
+      <small>Adventuring gear</small>
+      <h3>Robes</h3>
+      <b><code>robes</code></b>
+      <p>Loose garments for ceremony or study.</p>
+      <footer>1 gp<span>4 lb</span></footer>
+    </article>
+    <article id="rod" data-kind="spellcasting-focus" data-name="Rod" data-price="10" data-weight="2">
+      <small>Spellcasting focus</small>
+      <h3>Rod</h3>
+      <b><code>rod</code></b>
+      <p>Sorcerers, warlocks and wizards may use this arcane focus.</p>
+      <footer>10 gp<span>2 lb</span></footer>
+    </article>
+    <article id="rope" data-kind="adventuring-gear" data-name="Rope, hempen (50 feet)" data-price="1" data-weight="10">
+      <small>Adventuring gear</small>
+      <h3>Rope, hempen (50 feet)</h3>
+      <b><code>rope</code></b>
+      <p>A 50 ft hemp line with 2 HP. Break it with a DC 17 Strength check.</p>
+      <footer>1 gp<span>10 lb</span></footer>
+    </article>
+    <article id="silk-rope" data-kind="adventuring-gear" data-name="Rope, silk (50 feet)" data-price="10" data-weight="5">
+      <small>Adventuring gear</small>
+      <h3>Rope, silk (50 feet)</h3>
+      <b><code>silk-rope</code></b>
+      <p>A 50 ft silk line with 2 HP. Break it with a DC 17 Strength check.</p>
+      <footer>10 gp<span>5 lb</span></footer>
+    </article>
+    <article id="sack" data-kind="container" data-name="Sack" data-price="0.01" data-weight="0.5">
+      <small>Container</small>
+      <h3>Sack</h3>
+      <b><code>sack</code><br>30 lb capacity · 1 ft³</b>
+      <p>Holds up to 30 lb within one cubic foot.</p>
+      <footer>1 cp<span>0.5 lb</span></footer>
+    </article>
     <article id="scale-mail" data-kind="armor" data-name="Scale Mail" data-price="50" data-weight="45">
       <small>medium armor</small>
       <h3>Scale Mail</h3>
@@ -314,12 +1096,54 @@
       <p>Stealth disadvantage · Put on in 5 min, remove in 1 min</p>
       <footer>50 gp<span>45 lb</span></footer>
     </article>
+    <article id="merchants-scale" data-kind="adventuring-gear" data-name="Scale, merchant&#x27;s" data-price="5" data-weight="3">
+      <small>Adventuring gear</small>
+      <h3>Scale, merchant&#x27;s</h3>
+      <b><code>merchants-scale</code></b>
+      <p>Weigh small objects up to 2 lb with a balance and calibrated weights.</p>
+      <footer>5 gp<span>3 lb</span></footer>
+    </article>
+    <article id="scholars-pack" data-kind="pack" data-name="Scholar&#x27;s Pack" data-price="40" data-weight="10">
+      <small>Equipment pack</small>
+      <h3>Scholar&#x27;s Pack</h3>
+      <b><code>scholars-pack</code><br>7 kinds of gear</b>
+      <p>Open this pack for its listed equipment. Its price covers the full set.</p><details><summary>Inside the pack</summary><ul><li>1 × Backpack</li><li>1 × Book</li><li>1 × Ink (1 ounce bottle)</li><li>1 × Ink pen</li><li>10 × Parchment (one sheet)</li><li>1 × Little bag of sand</li><li>1 × Small Knife</li></ul></details>
+      <footer>40 gp<span>10 lb</span></footer>
+    </article>
     <article id="scimitar" data-kind="weapon" data-name="Scimitar" data-price="25" data-weight="3">
       <small>martial melee</small>
       <h3>Scimitar</h3>
       <b>1d6 slashing</b>
       <p>Finesse · Light</p>
       <footer>25 gp<span>3 lb</span></footer>
+    </article>
+    <article id="sealing-wax" data-kind="adventuring-gear" data-name="Sealing wax" data-price="0.5" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Sealing wax</h3>
+      <b><code>sealing-wax</code></b>
+      <p>Melt and stamp to close a letter.</p>
+      <footer>5 sp<span>Negligible weight</span></footer>
+    </article>
+    <article id="set-of-common-clothes" data-kind="adventuring-gear" data-name="Set of Common Clothes" data-price="0.5" data-weight="3">
+      <small>Adventuring gear</small>
+      <h3>Set of Common Clothes</h3>
+      <b><code>set-of-common-clothes</code></b>
+      <p>Everyday garments for work or errands.</p>
+      <footer>5 sp<span>3 lb</span></footer>
+    </article>
+    <article id="set-of-travelers-clothes" data-kind="adventuring-gear" data-name="Set of Traveler&#x27;s Clothes" data-price="2" data-weight="4">
+      <small>Adventuring gear</small>
+      <h3>Set of Traveler&#x27;s Clothes</h3>
+      <b><code>set-of-travelers-clothes</code></b>
+      <p>Durable garments suited to long journeys.</p>
+      <footer>2 gp<span>4 lb</span></footer>
+    </article>
+    <article id="shawm" data-kind="tool" data-name="Shawm" data-price="2" data-weight="1">
+      <small>Tool</small>
+      <h3>Shawm</h3>
+      <b><code>shawm</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>2 gp<span>1 lb</span></footer>
     </article>
     <article id="shield" data-kind="armor" data-name="Shield" data-price="10" data-weight="6">
       <small>Shield</small>
@@ -342,12 +1166,33 @@
       <p>Finesse · Light</p>
       <footer>10 gp<span>2 lb</span></footer>
     </article>
+    <article id="shovel" data-kind="adventuring-gear" data-name="Shovel" data-price="2" data-weight="5">
+      <small>Adventuring gear</small>
+      <h3>Shovel</h3>
+      <b><code>shovel</code></b>
+      <p>Dig or move loose earth.</p>
+      <footer>2 gp<span>5 lb</span></footer>
+    </article>
     <article id="sickle" data-kind="weapon" data-name="Sickle" data-price="1" data-weight="2">
       <small>simple melee</small>
       <h3>Sickle</h3>
       <b>1d4 slashing</b>
       <p>Light</p>
       <footer>1 gp<span>2 lb</span></footer>
+    </article>
+    <article id="signal-whistle" data-kind="adventuring-gear" data-name="Signal whistle" data-price="0.05" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Signal whistle</h3>
+      <b><code>signal-whistle</code></b>
+      <p>Send a sharp audible signal.</p>
+      <footer>5 cp<span>Negligible weight</span></footer>
+    </article>
+    <article id="signet-ring" data-kind="adventuring-gear" data-name="Signet ring" data-price="5" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Signet ring</h3>
+      <b><code>signet-ring</code></b>
+      <p>Impress an identifying mark into wax.</p>
+      <footer>5 gp<span>Negligible weight</span></footer>
     </article>
     <article id="sling" data-kind="weapon" data-name="Sling" data-price="0.1" data-weight="0">
       <small>simple ranged</small>
@@ -363,12 +1208,40 @@
       <p>Sling</p>
       <footer>4 cp<span>1.5 lb</span></footer>
     </article>
+    <article id="small-knife" data-kind="adventuring-gear" data-name="Small Knife" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>Small Knife</h3>
+      <b><code>small-knife</code></b>
+      <p>Trim quills or cut paper.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
+    </article>
+    <article id="smiths-tools" data-kind="tool" data-name="Smith&#x27;s Tools" data-price="20" data-weight="8">
+      <small>Tool</small>
+      <h3>Smith&#x27;s Tools</h3>
+      <b><code>smiths-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>20 gp<span>8 lb</span></footer>
+    </article>
+    <article id="soap" data-kind="adventuring-gear" data-name="Soap" data-price="0.02" data-weight="0">
+      <small>Adventuring gear</small>
+      <h3>Soap</h3>
+      <b><code>soap</code></b>
+      <p>Clean hands, clothing or equipment.</p>
+      <footer>2 cp<span>Negligible weight</span></footer>
+    </article>
     <article id="spear" data-kind="weapon" data-name="Spear" data-price="1" data-weight="3">
       <small>simple melee</small>
       <h3>Spear</h3>
       <b>1d6 / 1d8 piercing</b>
       <p>Thrown · Versatile · 20/60 ft</p>
       <footer>1 gp<span>3 lb</span></footer>
+    </article>
+    <article id="spellbook" data-kind="adventuring-gear" data-name="Spellbook" data-price="50" data-weight="3">
+      <small>Adventuring gear</small>
+      <h3>Spellbook</h3>
+      <b><code>spellbook</code></b>
+      <p>A wizard can record spells on 100 blank vellum pages.</p>
+      <footer>50 gp<span>3 lb</span></footer>
     </article>
     <article id="splint-armor" data-kind="armor" data-name="Splint Armor" data-price="200" data-weight="60">
       <small>heavy armor</small>
@@ -377,6 +1250,34 @@
       <p>Str 15 · Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
       <footer>200 gp<span>60 lb</span></footer>
     </article>
+    <article id="sprig-of-mistletoe" data-kind="spellcasting-focus" data-name="Sprig of mistletoe" data-price="1" data-weight="0">
+      <small>Spellcasting focus</small>
+      <h3>Sprig of mistletoe</h3>
+      <b><code>sprig-of-mistletoe</code></b>
+      <p>A druid may channel spells through this natural focus.</p>
+      <footer>1 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="spyglass" data-kind="adventuring-gear" data-name="Spyglass" data-price="1000" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Spyglass</h3>
+      <b><code>spyglass</code></b>
+      <p>View distant objects at twice their apparent size.</p>
+      <footer>1,000 gp<span>1 lb</span></footer>
+    </article>
+    <article id="staff" data-kind="spellcasting-focus" data-name="Staff" data-price="5" data-weight="4">
+      <small>Spellcasting focus</small>
+      <h3>Staff</h3>
+      <b><code>staff</code></b>
+      <p>Sorcerers, warlocks and wizards may use this arcane focus.</p>
+      <footer>5 gp<span>4 lb</span></footer>
+    </article>
+    <article id="string" data-kind="adventuring-gear" data-name="String (10 feet)" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>String (10 feet)</h3>
+      <b><code>string</code></b>
+      <p>A 10 ft cord for tying or rigging a signal.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
+    </article>
     <article id="studded-leather-armor" data-kind="armor" data-name="Studded Leather Armor" data-price="45" data-weight="13">
       <small>light armor</small>
       <h3>Studded Leather Armor</h3>
@@ -384,12 +1285,82 @@
       <p>Put on in 1 min, remove in 1 min</p>
       <footer>45 gp<span>13 lb</span></footer>
     </article>
+    <article id="tent" data-kind="adventuring-gear" data-name="Tent, two-person" data-price="2" data-weight="20">
+      <small>Adventuring gear</small>
+      <h3>Tent, two-person</h3>
+      <b><code>tent</code></b>
+      <p>A portable canvas shelter for two.</p>
+      <footer>2 gp<span>20 lb</span></footer>
+    </article>
+    <article id="thieves-tools" data-kind="tool" data-name="Thieves&#x27; Tools" data-price="25" data-weight="1">
+      <small>Tool</small>
+      <h3>Thieves&#x27; Tools</h3>
+      <b><code>thieves-tools</code></b>
+      <p>Training adds proficiency when picking locks or disabling traps with these tools.</p>
+      <footer>25 gp<span>1 lb</span></footer>
+    </article>
+    <article id="tinderbox" data-kind="adventuring-gear" data-name="Tinderbox" data-price="0.5" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Tinderbox</h3>
+      <b><code>tinderbox</code></b>
+      <p>Light a torch or exposed fuel as an action. Lighting an ordinary fire takes a minute.</p>
+      <footer>5 sp<span>1 lb</span></footer>
+    </article>
+    <article id="tinkers-tools" data-kind="tool" data-name="Tinker&#x27;s Tools" data-price="50" data-weight="10">
+      <small>Tool</small>
+      <h3>Tinker&#x27;s Tools</h3>
+      <b><code>tinkers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>50 gp<span>10 lb</span></footer>
+    </article>
+    <article id="torch" data-kind="adventuring-gear" data-name="Torch" data-price="0.01" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Torch</h3>
+      <b><code>torch</code></b>
+      <p>Burns for one hour with 20 ft of bright light and another 20 ft of dim light. A melee hit with a lit torch deals 1 fire.</p>
+      <footer>1 cp<span>1 lb</span></footer>
+    </article>
+    <article id="totem" data-kind="spellcasting-focus" data-name="Totem" data-price="1" data-weight="0">
+      <small>Spellcasting focus</small>
+      <h3>Totem</h3>
+      <b><code>totem</code></b>
+      <p>A druid may channel spells through this natural focus.</p>
+      <footer>1 gp<span>Negligible weight</span></footer>
+    </article>
     <article id="trident" data-kind="weapon" data-name="Trident" data-price="5" data-weight="4">
       <small>martial melee</small>
       <h3>Trident</h3>
       <b>1d6 / 1d8 piercing</b>
       <p>Thrown · Versatile · 20/60 ft</p>
       <footer>5 gp<span>4 lb</span></footer>
+    </article>
+    <article id="vestments" data-kind="adventuring-gear" data-name="Vestments" data-price="" data-weight="">
+      <small>Adventuring gear</small>
+      <h3>Vestments</h3>
+      <b><code>vestments</code></b>
+      <p>Ceremonial garments in the priest’s pack.</p>
+      <footer>Pack only<span>Weight unlisted</span></footer>
+    </article>
+    <article id="vial" data-kind="container" data-name="Vial" data-price="1" data-weight="0">
+      <small>Container</small>
+      <h3>Vial</h3>
+      <b><code>vial</code><br>0.25 pint</b>
+      <p>Holds 4 fluid ounces.</p>
+      <footer>1 gp<span>Negligible weight</span></footer>
+    </article>
+    <article id="viol" data-kind="tool" data-name="Viol" data-price="30" data-weight="1">
+      <small>Tool</small>
+      <h3>Viol</h3>
+      <b><code>viol</code><br>Musical instrument</b>
+      <p>Training adds proficiency when playing this instrument. Bards may use it as a focus.</p>
+      <footer>30 gp<span>1 lb</span></footer>
+    </article>
+    <article id="wand" data-kind="spellcasting-focus" data-name="Wand" data-price="10" data-weight="1">
+      <small>Spellcasting focus</small>
+      <h3>Wand</h3>
+      <b><code>wand</code></b>
+      <p>Sorcerers, warlocks and wizards may use this arcane focus.</p>
+      <footer>10 gp<span>1 lb</span></footer>
     </article>
     <article id="war-pick" data-kind="weapon" data-name="War Pick" data-price="5" data-weight="2">
       <small>martial melee</small>
@@ -405,6 +1376,27 @@
       <p>Versatile</p>
       <footer>15 gp<span>2 lb</span></footer>
     </article>
+    <article id="waterskin" data-kind="container" data-name="Waterskin" data-price="0.2" data-weight="5">
+      <small>Container</small>
+      <h3>Waterskin</h3>
+      <b><code>waterskin</code><br>4 pints</b>
+      <p>Carries 4 pints. The listed weight is for a full skin.</p>
+      <footer>2 sp<span>5 lb</span></footer>
+    </article>
+    <article id="weavers-tools" data-kind="tool" data-name="Weaver&#x27;s Tools" data-price="1" data-weight="5">
+      <small>Tool</small>
+      <h3>Weaver&#x27;s Tools</h3>
+      <b><code>weavers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>1 gp<span>5 lb</span></footer>
+    </article>
+    <article id="whetstone" data-kind="adventuring-gear" data-name="Whetstone" data-price="0.01" data-weight="1">
+      <small>Adventuring gear</small>
+      <h3>Whetstone</h3>
+      <b><code>whetstone</code></b>
+      <p>Sharpen the edge of a blade.</p>
+      <footer>1 cp<span>1 lb</span></footer>
+    </article>
     <article id="whip" data-kind="weapon" data-name="Whip" data-price="2" data-weight="3">
       <small>martial melee</small>
       <h3>Whip</h3>
@@ -412,10 +1404,52 @@
       <p>Finesse · Reach</p>
       <footer>2 gp<span>3 lb</span></footer>
     </article>
+    <article id="woodcarvers-tools" data-kind="tool" data-name="Woodcarver&#x27;s Tools" data-price="1" data-weight="5">
+      <small>Tool</small>
+      <h3>Woodcarver&#x27;s Tools</h3>
+      <b><code>woodcarvers-tools</code><br>Artisan tools</b>
+      <p>Add proficiency to relevant craft checks if trained with this set.</p>
+      <footer>1 gp<span>5 lb</span></footer>
+    </article>
+    <article id="wooden-staff" data-kind="spellcasting-focus" data-name="Wooden staff" data-price="5" data-weight="4">
+      <small>Spellcasting focus</small>
+      <h3>Wooden staff</h3>
+      <b><code>wooden-staff</code></b>
+      <p>A druid may channel spells through this natural focus.</p>
+      <footer>5 gp<span>4 lb</span></footer>
+    </article>
+    <article id="yew-wand" data-kind="spellcasting-focus" data-name="Yew wand" data-price="10" data-weight="1">
+      <small>Spellcasting focus</small>
+      <h3>Yew wand</h3>
+      <b><code>yew-wand</code></b>
+      <p>A druid may channel spells through this natural focus.</p>
+      <footer>10 gp<span>1 lb</span></footer>
+    </article>
 <!-- end catalogue -->
   </div>
   <div class="row" id="rules"><h2>Gear rules</h2><a href="#browse">Back to gear ↑</a></div>
   <p>Use these SRD 5.1 rules to compare gear. Some special actions and situational effects may still need a ruling during play.</p>
+  <details><summary>How do I open a pack and organize supplies?</summary>
+    <p>Outside combat, use <code>!action pack list</code> to check your gear. The short code on each supply card is its item ID. Card descriptions summarize tabletop rules. These commands cover the supported actions. For example, use <code>!action pack inspect backpack</code> for a closer look.</p>
+    <ul>
+      <li>Unpack a carried bundle with <code>!action pack open explorers-pack</code>.</li>
+      <li>Put a torch away with <code>!action pack stow torch backpack</code>. Retrieve it with <code>!action pack take torch backpack</code>. Use <code>backpack#2</code> for your second backpack. Retrieve stowed ammunition before firing.</li>
+      <li>At a source marked as safe drinking water, try <code>!action pack fill waterskin 2</code> for two pints. Use <code>!action pack drink</code> or specify <code>!action pack drink waterskin</code>. Eat a ration with <code>!action pack eat</code>.</li>
+      <li>Try <code>!action pack light torch</code> and <code>!action pack douse torch</code> to manage a light source. With a hooded lantern lit, <code>!action pack hood</code> lowers or raises the hood.</li>
+    </ul>
+  </details>
+  <details><summary>Can I use a tool outside combat?</summary>
+    <p>Use <code>!action pack use ITEM-ID</code> to read its rules and available charges. Use the kit command to spend a charge on a supported use. For a tool check, try <code>!action pack check thieves-tools dexterity 15</code>. This rolls the check against difficulty 15. The roll alone won’t open a locked door.</p>
+  </details>
+  <details><summary>How do I use a kit during a fight?</summary>
+    <p>During combat, use <code>!action kit ITEM-ID TARGET-ID</code> with acid, alchemist’s fire, oil, holy water, a healer’s kit, antitoxin or a healing potion as appropriate. Replace the target ID with <code>self</code> to target yourself. You can also drink a healing potion outside combat with <code>!action kit potion-of-healing self</code>.</p>
+    <ul>
+      <li>Coat your main-hand weapon with <code>!action kit poison-basic</code>.</li>
+      <li>Place caltrops with <code>!action kit caltrops 2 3</code>. Replace 2 and 3 with the intended grid coordinates. Ball bearings and hunting traps follow the same format.</li>
+      <li>Walk at half speed over ball bearings or caltrops with <code>!action kit careful</code>. Pour oil with <code>!action kit oil 2 3</code> and ignite it with a tinderbox using <code>!action kit ignite 2 3</code>.</li>
+      <li>Put out flames on yourself with <code>!action kit extinguish</code> or attempt to escape a trap with <code>!action kit free</code>. Add a target ID to <code>free</code> to help another creature.</li>
+    </ul>
+  </details>
   <details><summary>How do I use a thrown weapon or a net in Luceat?</summary>
     <p>With a thrown melee weapon in your main hand, try <code>!action throw goblin</code>. Use <code>!action recover weapon</code> within 5 feet of the dropped weapon. Use a regular attack for a dart or net.</p>
     <p>To escape a net, use <code>!action free net</code> for a DC 10 Strength check or <code>!action cut net</code> with a slashing weapon. Add the target ID to help someone else.</p>
@@ -433,6 +1467,6 @@
   <details><summary>How much ammunition should I carry?</summary>
     <p>Budget one piece per shot. For example, two arrows per round for five rounds takes ten arrows, half a bundle. The price and weight shown on each ammunition card cover the entire bundle. A one-handed weapon needs a free hand to load.</p>
   </details>
-  <footer class="footer">Equipment names and statistics adapted from the <a href="https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf">System Reference Document 5.1</a> by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Luceat is independent and unofficial.</footer>
+  <footer class="footer">Equipment names and statistics adapted from the <a href="https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf">System Reference Document 5.1</a> by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Field supplies and tool data adapted from the <a href="https://github.com/5e-bits/5e-database/blob/main/src/2014/en/5e-SRD-Equipment.json">5e-bits 2014 equipment dataset</a>. Luceat is independent and unofficial.</footer>
 </main>
 </body></html>
