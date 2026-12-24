@@ -6,11 +6,10 @@
 .spell-list th[scope=row]{background:var(--panel);color:var(--ink);text-align:left;vertical-align:top;width:23%}
 .spell-list td:nth-child(2){width:25%}.spell-list td:last-child{min-width:16em}
 .spell-list a{font-weight:600}.spell-list thead th{text-align:left}
-</style></head>
-<body><header class="site-header progression-hero"><div class="wrap">
-<p class="eyebrow">Luceat • Development build</p><h1>Spellbook</h1>
-<p class="lead">Choose your class, find a spell and use its short ID in a game command.</p>
-<a class="button-link" href="index.html#spells">Back to character creation</a></div></header>
+</style><link rel="icon" href="art/star.svg"></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<nav class="mast" aria-label="Main"><div class="shell"><a class="logo" href="index.html"><img src="art/star.svg" width="58" height="46" alt="">LUCEAT</a><div class="modules"><a href="index.html">Guide</a><a href="classes.html">Classes</a><a href="spells.html" aria-current="page">Spellbook</a><a href="progression.html">Progression</a></div><a class="search" aria-label="Search spells" href="spells.html#browse"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a></div></nav>
+<div id="content"></div><header class="vista quiet short"><img fetchpriority="high" src="art/quiet.webp" alt="Two necromancers summon spirits from a book and a skull."><div class="shell"><div class="intro"><div class="kicker">Arcane library &nbsp; / &nbsp; 169 spells</div><h1>Spellbook</h1><div class="rule" aria-hidden="true">✦</div><p>Cantrips through third level in the development build.</p><a class="gold" href="#commands">Learn to cast &nbsp; →</a></div></div></header>
 <nav aria-label="Jump to a class"><div class="wrap">
 <a href="#wizard">Wizard</a>
 <a href="#bard">Bard</a>
@@ -21,7 +20,12 @@
 <a href="#sorcerer">Sorcerer</a>
 <a href="#warlock">Warlock</a>
 <a href="#other">Other classes</a>
-</div></nav><main class="wrap">
+</div></nav><main class="wrap"><div id="browse" class="tools" hidden>
+<label>Search spells<input id="query" type="search" placeholder="Name, ID or effect"></label>
+<label>Class<select id="caster"><option value="">All classes</option></select></label>
+<label>Spell level<select id="rank"><option value="">All levels</option><option>Cantrip</option><option>Rank 1</option><option>Rank 2</option><option>Rank 3</option></select></label>
+<label>School<select id="school"><option value="">All schools</option></select></label>
+<button id="reset">Clear</button><output id="count" aria-live="polite"></output></div><div id="matches"></div>
 <section id="commands" class="spell-list"><h2>From study to your first cast</h2>
 <p class="section-intro">This reference covers 169 spells from cantrips through rank 3 in the development build. Your live game may differ. “Reviewed effect” means the core effect has a focused offline test. “Partial” includes unverified interactions and effects that need a ruling from the group. Both labels describe the development build.</p>
 <ol>
@@ -521,4 +525,4 @@
 <tr id="warlock-tongues"><th scope="row">Tongues<br><code>tongues</code></th><td>Rank 3 · Divination<br>1 action · Touch<br>VM</td><td><strong>Partial</strong> · Grants spoken comprehension to one target with recorded translations. No dynamic translation.</td></tr>
 <tr id="warlock-vampiric-touch"><th scope="row">Vampiric Touch<br><code>vampiric-touch</code></th><td>Rank 3 · Necromancy<br>1 action · Self<br>VS · Concentration</td><td><strong>Partial</strong> · Choose an adjacent creature. Upcast damage, healing and with repeat use the original rank for ten rounds. Healing uses HP actually lost.</td></tr>
 </tbody></table></div></section>
-</main><footer class="wrap footer"><p>This work includes material from the <a href="https://www.dndbeyond.com/srd">System Reference Document 5.1</a> by Wizards of the Coast LLC, available under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>. Spell information has been adapted for Luceat with original implementation notes. Luceat is independent and unofficial.</p></footer></body></html>
+</main><footer class="wrap footer"><p>This work includes material from the <a href="https://www.dndbeyond.com/srd">System Reference Document 5.1</a> by Wizards of the Coast LLC, available under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>. Spell information has been adapted for Luceat with original implementation notes. Luceat is independent and unofficial.</p></footer><script src="guide.js"></script></body></html>

@@ -1,10 +1,14 @@
 # Luceat New Player's Guide
 
-Static first release for LUC-38A: Character Choice Guidance.
+A static, illustrated player reference. Start at [the guide](https://cethalose.github.io/luceat-new-player-guide/).
 
 ## Contents
 
-- `index.html` is the public guide.
+- `index.html` covers character creation. `classes.html` links to all 13 classes and the illustrated Wizard and School of Quiet Graves pages.
+- `spells.html` filters the development spell catalogue by name, class, school and rank.
+- `progression.html` shows levels 1–20. Wizard previews include final ability scores, an optional Fighter dip and a focus spell. Share links contain the choices in the URL.
+- Regenerate `levels.js` with `python3 build-levels.py` from this directory after editing class tables, ancestry, backgrounds or Wizard spell rows. The generator needs lxml. The finished site has no server dependencies.
+- Keep `classes/quiet-graves.html` in sync with the matching Wizard section. Publish the same commit to both main and gh-pages. Verify the Spellbook and Quiet Graves URLs after publishing.
 - `styles.css` contains the site styling.
 - `.nojekyll` keeps GitHub Pages from applying Jekyll processing.
 - `NOTICE.md` records attribution and independence notices.

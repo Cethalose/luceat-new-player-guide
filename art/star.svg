@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" fill="#ffda87">
+<path d="M4 32a10 10 0 1 1 10 10A10 10 0 0 0 4 32M76 32a10 10 0 1 0-10 10A10 10 0 0 1 76 32"/>
+<g stroke="#eab758" stroke-width=".8"><circle cx="40" cy="30" r="16" fill="none"/><path d="M22 12l36 36m0-36L22 48M30 9l20 42M30 51L50 9M19 20l42 20M19 40l42-20"/></g><path d="M40 0l3 26 28 4-28 3-3 27-3-27-28-3 28-4Z"/></svg>
