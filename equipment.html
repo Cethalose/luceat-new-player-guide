@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Equipment | Luceat New Player’s Guide</title>
+    <meta name="description" content="Compare mundane weapons, armor, shields and ammunition from Luceat’s SRD 5.1 catalogue.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="world.css">
+  <link rel="icon" href="art/star.svg"><link rel="stylesheet" href="equipment.css"><script defer src="equipment.js"></script></head>
+  <body><a class="skip" href="#content">Skip to content</a>
+<nav class="mast" aria-label="Main"><div class="shell"><a class="logo" href="index.html"><img src="art/star.svg" width="58" height="46" alt="">LUCEAT</a><div class="modules"><a href="index.html">Guide</a><a href="classes.html">Classes</a><a href="spells.html">Spellbook</a><a href="progression.html">Progression</a><a href="equipment.html" aria-current="page">Equipment</a></div><a class="search" aria-label="Search equipment" href="#browse"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a></div></nav>
+<header class="vista guide short" id="content">
+  <img fetchpriority="high" src="art/fighter.webp" alt="Two fighters ready a sword and a shield on the battlements.">
+  <div class="shell"><div class="intro">
+    <div class="kicker">Luceat &nbsp; / &nbsp; Field guide</div>
+    <h1>Equipment</h1><div class="rule" aria-hidden="true">✦</div>
+    <p>Take the shield or swing with both hands? Find the right kit for your next fight.</p>
+    <a class="gold" href="#browse">Browse gear &nbsp; →</a>
+  </div></div>
+</header>
+<main class="shell" id="browse">
+  <div class="row"><h2>The armory</h2><a href="#rules">Gear rules ↓</a></div>
+  <p class="section-intro">These are base prices and weights for the development ruleset. Local stock and prices may vary. Check your class proficiencies before choosing gear. The new equipment is awaiting game deployment.</p>
+  <div class="tools" hidden>
+    <label>Search gear<input type="search" id="find" placeholder="Try finesse or longbow"></label>
+    <label>Category<select id="kind">
+      <option value="">All equipment</option><option value="weapon">Weapons</option>
+      <option value="armor">Armor &amp; shield</option><option value="ammunition">Ammunition</option>
+    </select></label>
+    <label>Order by<select id="sort"><option value="name">Name</option><option value="price">Lowest price</option><option value="weight">Lightest</option></select></label>
+    <button type="button" id="clear">Reset</button>
+    <output id="count" aria-live="polite"></output>
+  </div>
+  <div id="gear">
+<!-- catalogue -->
+    <article id="arrows" data-kind="ammunition" data-name="Arrows" data-price="1" data-weight="1">
+      <small>Ammunition</small>
+      <h3>Arrows</h3>
+      <b>Bundle of 20</b>
+      <p>Longbow · Shortbow</p>
+      <footer>1 gp<span>1 lb</span></footer>
+    </article>
+    <article id="battleaxe" data-kind="weapon" data-name="Battleaxe" data-price="10" data-weight="4">
+      <small>martial melee</small>
+      <h3>Battleaxe</h3>
+      <b>1d8 / 1d10 slashing</b>
+      <p>Versatile</p>
+      <footer>10 gp<span>4 lb</span></footer>
+    </article>
+    <article id="blowgun" data-kind="weapon" data-name="Blowgun" data-price="10" data-weight="1">
+      <small>martial ranged</small>
+      <h3>Blowgun</h3>
+      <b>1 piercing</b>
+      <p>Loading · 25/100 ft · Blowgun Needles</p>
+      <footer>10 gp<span>1 lb</span></footer>
+    </article>
+    <article id="blowgun-needles" data-kind="ammunition" data-name="Blowgun Needles" data-price="1" data-weight="1">
+      <small>Ammunition</small>
+      <h3>Blowgun Needles</h3>
+      <b>Bundle of 50</b>
+      <p>Blowgun</p>
+      <footer>1 gp<span>1 lb</span></footer>
+    </article>
+    <article id="breastplate" data-kind="armor" data-name="Breastplate" data-price="400" data-weight="20">
+      <small>medium armor</small>
+      <h3>Breastplate</h3>
+      <b>AC 14 + Dex (max +2)</b>
+      <p>Put on in 5 min, remove in 1 min</p>
+      <footer>400 gp<span>20 lb</span></footer>
+    </article>
+    <article id="chain-mail" data-kind="armor" data-name="Chain Mail" data-price="75" data-weight="55">
+      <small>heavy armor</small>
+      <h3>Chain Mail</h3>
+      <b>AC 16</b>
+      <p>Str 13 · Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
+      <footer>75 gp<span>55 lb</span></footer>
+    </article>
+    <article id="chain-shirt" data-kind="armor" data-name="Chain Shirt" data-price="50" data-weight="20">
+      <small>medium armor</small>
+      <h3>Chain Shirt</h3>
+      <b>AC 13 + Dex (max +2)</b>
+      <p>Put on in 5 min, remove in 1 min</p>
+      <footer>50 gp<span>20 lb</span></footer>
+    </article>
+    <article id="club" data-kind="weapon" data-name="Club" data-price="0.1" data-weight="2">
+      <small>simple melee</small>
+      <h3>Club</h3>
+      <b>1d4 bludgeoning</b>
+      <p>Light</p>
+      <footer>1 sp<span>2 lb</span></footer>
+    </article>
+    <article id="crossbow-bolts" data-kind="ammunition" data-name="Crossbow Bolts" data-price="1" data-weight="1.5">
+      <small>Ammunition</small>
+      <h3>Crossbow Bolts</h3>
+      <b>Bundle of 20</b>
+      <p>Hand Crossbow · Heavy Crossbow · Light Crossbow</p>
+      <footer>1 gp<span>1.5 lb</span></footer>
+    </article>
+    <article id="dagger" data-kind="weapon" data-name="Dagger" data-price="2" data-weight="1">
+      <small>simple melee</small>
+      <h3>Dagger</h3>
+      <b>1d4 piercing</b>
+      <p>Finesse · Light · Thrown · 20/60 ft</p>
+      <footer>2 gp<span>1 lb</span></footer>
+    </article>
+    <article id="dart" data-kind="weapon" data-name="Dart" data-price="0.05" data-weight="0.25">
+      <small>simple ranged</small>
+      <h3>Dart</h3>
+      <b>1d4 piercing</b>
+      <p>Finesse · Thrown · 20/60 ft</p>
+      <footer>5 cp<span>0.25 lb</span></footer>
+    </article>
+    <article id="flail" data-kind="weapon" data-name="Flail" data-price="10" data-weight="2">
+      <small>martial melee</small>
+      <h3>Flail</h3>
+      <b>1d8 bludgeoning</b>
+      <p>No special properties</p>
+      <footer>10 gp<span>2 lb</span></footer>
+    </article>
+    <article id="glaive" data-kind="weapon" data-name="Glaive" data-price="20" data-weight="6">
+      <small>martial melee</small>
+      <h3>Glaive</h3>
+      <b>1d10 slashing</b>
+      <p>Heavy · Reach · Two-handed</p>
+      <footer>20 gp<span>6 lb</span></footer>
+    </article>
+    <article id="greataxe" data-kind="weapon" data-name="Greataxe" data-price="30" data-weight="7">
+      <small>martial melee</small>
+      <h3>Greataxe</h3>
+      <b>1d12 slashing</b>
+      <p>Heavy · Two-handed</p>
+      <footer>30 gp<span>7 lb</span></footer>
+    </article>
+    <article id="greatclub" data-kind="weapon" data-name="Greatclub" data-price="0.2" data-weight="10">
+      <small>simple melee</small>
+      <h3>Greatclub</h3>
+      <b>1d8 bludgeoning</b>
+      <p>Two-handed</p>
+      <footer>2 sp<span>10 lb</span></footer>
+    </article>
+    <article id="greatsword" data-kind="weapon" data-name="Greatsword" data-price="50" data-weight="6">
+      <small>martial melee</small>
+      <h3>Greatsword</h3>
+      <b>2d6 slashing</b>
+      <p>Heavy · Two-handed</p>
+      <footer>50 gp<span>6 lb</span></footer>
+    </article>
+    <article id="halberd" data-kind="weapon" data-name="Halberd" data-price="20" data-weight="6">
+      <small>martial melee</small>
+      <h3>Halberd</h3>
+      <b>1d10 slashing</b>
+      <p>Heavy · Reach · Two-handed</p>
+      <footer>20 gp<span>6 lb</span></footer>
+    </article>
+    <article id="half-plate" data-kind="armor" data-name="Half Plate" data-price="750" data-weight="40">
+      <small>medium armor</small>
+      <h3>Half Plate</h3>
+      <b>AC 15 + Dex (max +2)</b>
+      <p>Stealth disadvantage · Put on in 5 min, remove in 1 min</p>
+      <footer>750 gp<span>40 lb</span></footer>
+    </article>
+    <article id="hand-crossbow" data-kind="weapon" data-name="Hand Crossbow" data-price="75" data-weight="3">
+      <small>martial ranged</small>
+      <h3>Hand Crossbow</h3>
+      <b>1d6 piercing</b>
+      <p>Light · Loading · 30/120 ft · Crossbow Bolts</p>
+      <footer>75 gp<span>3 lb</span></footer>
+    </article>
+    <article id="handaxe" data-kind="weapon" data-name="Handaxe" data-price="5" data-weight="2">
+      <small>simple melee</small>
+      <h3>Handaxe</h3>
+      <b>1d6 slashing</b>
+      <p>Light · Thrown · 20/60 ft</p>
+      <footer>5 gp<span>2 lb</span></footer>
+    </article>
+    <article id="heavy-crossbow" data-kind="weapon" data-name="Heavy Crossbow" data-price="50" data-weight="18">
+      <small>martial ranged</small>
+      <h3>Heavy Crossbow</h3>
+      <b>1d10 piercing</b>
+      <p>Heavy · Loading · Two-handed · 100/400 ft · Crossbow Bolts</p>
+      <footer>50 gp<span>18 lb</span></footer>
+    </article>
+    <article id="hide-armor" data-kind="armor" data-name="Hide Armor" data-price="10" data-weight="12">
+      <small>medium armor</small>
+      <h3>Hide Armor</h3>
+      <b>AC 12 + Dex (max +2)</b>
+      <p>Put on in 5 min, remove in 1 min</p>
+      <footer>10 gp<span>12 lb</span></footer>
+    </article>
+    <article id="javelin" data-kind="weapon" data-name="Javelin" data-price="0.5" data-weight="2">
+      <small>simple melee</small>
+      <h3>Javelin</h3>
+      <b>1d6 piercing</b>
+      <p>Thrown · 30/120 ft</p>
+      <footer>5 sp<span>2 lb</span></footer>
+    </article>
+    <article id="lance" data-kind="weapon" data-name="Lance" data-price="10" data-weight="6">
+      <small>martial melee</small>
+      <h3>Lance</h3>
+      <b>1d12 piercing</b>
+      <p>Reach · Two hands on foot, disadvantage within 5 ft</p>
+      <footer>10 gp<span>6 lb</span></footer>
+    </article>
+    <article id="leather-armor" data-kind="armor" data-name="Leather Armor" data-price="10" data-weight="10">
+      <small>light armor</small>
+      <h3>Leather Armor</h3>
+      <b>AC 11 + Dex</b>
+      <p>Put on in 1 min, remove in 1 min</p>
+      <footer>10 gp<span>10 lb</span></footer>
+    </article>
+    <article id="light-crossbow" data-kind="weapon" data-name="Light Crossbow" data-price="25" data-weight="5">
+      <small>simple ranged</small>
+      <h3>Light Crossbow</h3>
+      <b>1d8 piercing</b>
+      <p>Loading · Two-handed · 80/320 ft · Crossbow Bolts</p>
+      <footer>25 gp<span>5 lb</span></footer>
+    </article>
+    <article id="light-hammer" data-kind="weapon" data-name="Light Hammer" data-price="2" data-weight="2">
+      <small>simple melee</small>
+      <h3>Light Hammer</h3>
+      <b>1d4 bludgeoning</b>
+      <p>Light · Thrown · 20/60 ft</p>
+      <footer>2 gp<span>2 lb</span></footer>
+    </article>
+    <article id="longbow" data-kind="weapon" data-name="Longbow" data-price="50" data-weight="2">
+      <small>martial ranged</small>
+      <h3>Longbow</h3>
+      <b>1d8 piercing</b>
+      <p>Heavy · Two-handed · 150/600 ft · Arrows</p>
+      <footer>50 gp<span>2 lb</span></footer>
+    </article>
+    <article id="longsword" data-kind="weapon" data-name="Longsword" data-price="15" data-weight="3">
+      <small>martial melee</small>
+      <h3>Longsword</h3>
+      <b>1d8 / 1d10 slashing</b>
+      <p>Versatile</p>
+      <footer>15 gp<span>3 lb</span></footer>
+    </article>
+    <article id="mace" data-kind="weapon" data-name="Mace" data-price="5" data-weight="4">
+      <small>simple melee</small>
+      <h3>Mace</h3>
+      <b>1d6 bludgeoning</b>
+      <p>No special properties</p>
+      <footer>5 gp<span>4 lb</span></footer>
+    </article>
+    <article id="maul" data-kind="weapon" data-name="Maul" data-price="10" data-weight="10">
+      <small>martial melee</small>
+      <h3>Maul</h3>
+      <b>2d6 bludgeoning</b>
+      <p>Heavy · Two-handed</p>
+      <footer>10 gp<span>10 lb</span></footer>
+    </article>
+    <article id="morningstar" data-kind="weapon" data-name="Morningstar" data-price="15" data-weight="4">
+      <small>martial melee</small>
+      <h3>Morningstar</h3>
+      <b>1d8 piercing</b>
+      <p>No special properties</p>
+      <footer>15 gp<span>4 lb</span></footer>
+    </article>
+    <article id="net" data-kind="weapon" data-name="Net" data-price="1" data-weight="3">
+      <small>martial ranged</small>
+      <h3>Net</h3>
+      <b>Restrains instead of dealing damage</b>
+      <p>Thrown · 5/15 ft · Large or smaller creatures with a solid form only</p>
+      <footer>1 gp<span>3 lb</span></footer>
+    </article>
+    <article id="padded-armor" data-kind="armor" data-name="Padded Armor" data-price="5" data-weight="8">
+      <small>light armor</small>
+      <h3>Padded Armor</h3>
+      <b>AC 11 + Dex</b>
+      <p>Stealth disadvantage · Put on in 1 min, remove in 1 min</p>
+      <footer>5 gp<span>8 lb</span></footer>
+    </article>
+    <article id="pike" data-kind="weapon" data-name="Pike" data-price="5" data-weight="18">
+      <small>martial melee</small>
+      <h3>Pike</h3>
+      <b>1d10 piercing</b>
+      <p>Heavy · Reach · Two-handed</p>
+      <footer>5 gp<span>18 lb</span></footer>
+    </article>
+    <article id="plate-armor" data-kind="armor" data-name="Plate Armor" data-price="1500" data-weight="65">
+      <small>heavy armor</small>
+      <h3>Plate Armor</h3>
+      <b>AC 18</b>
+      <p>Str 15 · Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
+      <footer>1,500 gp<span>65 lb</span></footer>
+    </article>
+    <article id="quarterstaff" data-kind="weapon" data-name="Quarterstaff" data-price="0.2" data-weight="4">
+      <small>simple melee</small>
+      <h3>Quarterstaff</h3>
+      <b>1d6 / 1d8 bludgeoning</b>
+      <p>Versatile</p>
+      <footer>2 sp<span>4 lb</span></footer>
+    </article>
+    <article id="rapier" data-kind="weapon" data-name="Rapier" data-price="25" data-weight="2">
+      <small>martial melee</small>
+      <h3>Rapier</h3>
+      <b>1d8 piercing</b>
+      <p>Finesse</p>
+      <footer>25 gp<span>2 lb</span></footer>
+    </article>
+    <article id="ring-mail" data-kind="armor" data-name="Ring Mail" data-price="30" data-weight="40">
+      <small>heavy armor</small>
+      <h3>Ring Mail</h3>
+      <b>AC 14</b>
+      <p>Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
+      <footer>30 gp<span>40 lb</span></footer>
+    </article>
+    <article id="scale-mail" data-kind="armor" data-name="Scale Mail" data-price="50" data-weight="45">
+      <small>medium armor</small>
+      <h3>Scale Mail</h3>
+      <b>AC 14 + Dex (max +2)</b>
+      <p>Stealth disadvantage · Put on in 5 min, remove in 1 min</p>
+      <footer>50 gp<span>45 lb</span></footer>
+    </article>
+    <article id="scimitar" data-kind="weapon" data-name="Scimitar" data-price="25" data-weight="3">
+      <small>martial melee</small>
+      <h3>Scimitar</h3>
+      <b>1d6 slashing</b>
+      <p>Finesse · Light</p>
+      <footer>25 gp<span>3 lb</span></footer>
+    </article>
+    <article id="shield" data-kind="armor" data-name="Shield" data-price="10" data-weight="6">
+      <small>Shield</small>
+      <h3>Shield</h3>
+      <b>+2 AC</b>
+      <p>One hand · One action to put on or remove</p>
+      <footer>10 gp<span>6 lb</span></footer>
+    </article>
+    <article id="shortbow" data-kind="weapon" data-name="Shortbow" data-price="25" data-weight="2">
+      <small>simple ranged</small>
+      <h3>Shortbow</h3>
+      <b>1d6 piercing</b>
+      <p>Two-handed · 80/320 ft · Arrows</p>
+      <footer>25 gp<span>2 lb</span></footer>
+    </article>
+    <article id="shortsword" data-kind="weapon" data-name="Shortsword" data-price="10" data-weight="2">
+      <small>martial melee</small>
+      <h3>Shortsword</h3>
+      <b>1d6 piercing</b>
+      <p>Finesse · Light</p>
+      <footer>10 gp<span>2 lb</span></footer>
+    </article>
+    <article id="sickle" data-kind="weapon" data-name="Sickle" data-price="1" data-weight="2">
+      <small>simple melee</small>
+      <h3>Sickle</h3>
+      <b>1d4 slashing</b>
+      <p>Light</p>
+      <footer>1 gp<span>2 lb</span></footer>
+    </article>
+    <article id="sling" data-kind="weapon" data-name="Sling" data-price="0.1" data-weight="0">
+      <small>simple ranged</small>
+      <h3>Sling</h3>
+      <b>1d4 bludgeoning</b>
+      <p>30/120 ft · Sling Bullets</p>
+      <footer>1 sp<span>Negligible weight</span></footer>
+    </article>
+    <article id="sling-bullets" data-kind="ammunition" data-name="Sling Bullets" data-price="0.04" data-weight="1.5">
+      <small>Ammunition</small>
+      <h3>Sling Bullets</h3>
+      <b>Bundle of 20</b>
+      <p>Sling</p>
+      <footer>4 cp<span>1.5 lb</span></footer>
+    </article>
+    <article id="spear" data-kind="weapon" data-name="Spear" data-price="1" data-weight="3">
+      <small>simple melee</small>
+      <h3>Spear</h3>
+      <b>1d6 / 1d8 piercing</b>
+      <p>Thrown · Versatile · 20/60 ft</p>
+      <footer>1 gp<span>3 lb</span></footer>
+    </article>
+    <article id="splint-armor" data-kind="armor" data-name="Splint Armor" data-price="200" data-weight="60">
+      <small>heavy armor</small>
+      <h3>Splint Armor</h3>
+      <b>AC 17</b>
+      <p>Str 15 · Stealth disadvantage · Put on in 10 min, remove in 5 min</p>
+      <footer>200 gp<span>60 lb</span></footer>
+    </article>
+    <article id="studded-leather-armor" data-kind="armor" data-name="Studded Leather Armor" data-price="45" data-weight="13">
+      <small>light armor</small>
+      <h3>Studded Leather Armor</h3>
+      <b>AC 12 + Dex</b>
+      <p>Put on in 1 min, remove in 1 min</p>
+      <footer>45 gp<span>13 lb</span></footer>
+    </article>
+    <article id="trident" data-kind="weapon" data-name="Trident" data-price="5" data-weight="4">
+      <small>martial melee</small>
+      <h3>Trident</h3>
+      <b>1d6 / 1d8 piercing</b>
+      <p>Thrown · Versatile · 20/60 ft</p>
+      <footer>5 gp<span>4 lb</span></footer>
+    </article>
+    <article id="war-pick" data-kind="weapon" data-name="War Pick" data-price="5" data-weight="2">
+      <small>martial melee</small>
+      <h3>War Pick</h3>
+      <b>1d8 piercing</b>
+      <p>No special properties</p>
+      <footer>5 gp<span>2 lb</span></footer>
+    </article>
+    <article id="warhammer" data-kind="weapon" data-name="Warhammer" data-price="15" data-weight="2">
+      <small>martial melee</small>
+      <h3>Warhammer</h3>
+      <b>1d8 / 1d10 bludgeoning</b>
+      <p>Versatile</p>
+      <footer>15 gp<span>2 lb</span></footer>
+    </article>
+    <article id="whip" data-kind="weapon" data-name="Whip" data-price="2" data-weight="3">
+      <small>martial melee</small>
+      <h3>Whip</h3>
+      <b>1d4 slashing</b>
+      <p>Finesse · Reach</p>
+      <footer>2 gp<span>3 lb</span></footer>
+    </article>
+<!-- end catalogue -->
+  </div>
+  <div class="row" id="rules"><h2>Gear rules</h2><a href="#browse">Back to gear ↑</a></div>
+  <p>Use these SRD 5.1 rules to compare gear. Some special actions and situational effects may still need a ruling during play.</p>
+  <details><summary>How do I use a thrown weapon or a net in Luceat?</summary>
+    <p>With a thrown melee weapon in your main hand, try <code>!action throw goblin</code>. Use <code>!action recover weapon</code> within 5 feet of the dropped weapon. Use a regular attack for a dart or net.</p>
+    <p>To escape a net, use <code>!action free net</code> for a DC 10 Strength check or <code>!action cut net</code> with a slashing weapon. Add the target ID to help someone else.</p>
+    <p>Normal encounter attacks spend ammunition automatically unless you use Repeating Shot. The catalogue does not change what your character starts with or what a shop sells.</p>
+  </details>
+  <details><summary>What does each weapon property mean?</summary>
+    <p><b>Finesse</b> uses the higher of Strength and Dexterity for ordinary attacks and damage. <b>Light</b> melee weapons can pair up for two-weapon fighting. Small creatures attack with disadvantage when using a <b>heavy</b> weapon.</p>
+    <p><b>Two-handed</b> weapons need both hands when attacking. A <b>versatile</b> weapon can use one or two hands. Its larger die applies to two-handed melee attacks. <b>Reach</b> adds 5 feet to your attack reach with that weapon.</p>
+    <p><b>Thrown</b> lets you make a ranged attack with the weapon itself. The first range is normal. Beyond it, attack with disadvantage up to the second distance. A <b>loading</b> weapon fires only once per action, bonus action or reaction, even with Extra Attack.</p>
+  </details>
+  <details><summary>How do I read armor class?</summary>
+    <p>Armor class (AC) is the number an attack must reach to hit you. Add your full Dexterity modifier in light armor. Medium armor caps the bonus at +2, so scale mail gives AC 16 even with a +4 modifier. Heavy armor ignores Dexterity. Change armor and shields outside combat. The listed times are for reference. A shield adds 2 AC and takes one hand.</p>
+    <p>Below the listed Strength score, your speed usually drops by 10 feet. A Stealth penalty means disadvantage on Dexterity checks for sneaking.</p>
+  </details>
+  <details><summary>How much ammunition should I carry?</summary>
+    <p>Budget one piece per shot. For example, two arrows per round for five rounds takes ten arrows, half a bundle. The price and weight shown on each ammunition card cover the entire bundle. A one-handed weapon needs a free hand to load.</p>
+  </details>
+  <footer class="footer">Equipment names and statistics adapted from the <a href="https://media.wizards.com/2023/downloads/dnd/SRD_CC_v5.1.pdf">System Reference Document 5.1</a> by Wizards of the Coast LLC, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Luceat is independent and unofficial.</footer>
+</main>
+</body></html>

@@ -1,0 +1,29 @@
+#gear {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+  gap:1rem;
+  margin:0 0 2.5rem;
+}
+#gear article {
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(120deg,var(--panel),var(--table));
+  border:1px solid var(--line);
+  border-left:3px solid var(--stripe,#c4ac85);
+  border-radius:6px;
+  padding:1.2rem;
+}
+#gear [data-kind="armor"] {--stripe:#95b6c9}
+#gear [data-kind="ammunition"] {--stripe:#90c58e}
+#gear h3 {margin:.25rem 0 .7rem}
+#gear small {color:var(--stripe,#ebc483);letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+#gear p {margin:.3rem 0 1rem;color:var(--muted)}
+#gear b {font-weight:600}
+#gear footer {display:flex;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);padding-top:.7rem;color:var(--gold)}
+#gear footer span {color:var(--muted)}
+#count {color:var(--muted)}
+@media(max-width:680px) {
+  #browse .tools label:first-child {flex-basis:100%}
+  #browse .tools label {flex-basis:120px}
+  #browse .tools {gap:.65rem}
+}

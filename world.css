@@ -49,3 +49,12 @@ tr:hover, tr:target { background: var(--panel-strong); }
     background: linear-gradient(0deg, var(--shade) calc(100% - 56vw), transparent calc(100% - 27vw));
   }
 }
+
+.tile.kit { background: url(art/fighter-small.webp) 96% 50%/cover; filter: sepia(.38); }
+@media(min-width:620px) and (max-width:1039px) {
+  .tiles.directory {grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1040px) {
+  .tiles.directory {grid-template-columns:repeat(4,1fr)}
+  .directory a {font-size:min(1.8vw,1.8rem)}
+}
