@@ -555,8 +555,8 @@ tr:target, tr:hover{background:#302146}
   inherits: true;
   initial-value: #100921;
 }
-#spotlight { --spot-paper: var(--paper); --portrait-bg: var(--spot-paper); background: var(--spot-paper); }
+#spotlight { overflow-x: clip; --spot-paper: var(--paper); --portrait-bg: var(--spot-paper); background: var(--spot-paper); }
 @media (prefers-reduced-motion: no-preference) {
-  #spotlight { transition: --spot-paper 600ms ease, border-color 600ms ease; }
+  #spotlight { transition: --spot-paper 1100ms ease, border-color 1100ms ease; }
   #spotlight .spot-controls button { transition: color 350ms, border-color 350ms; }
 }

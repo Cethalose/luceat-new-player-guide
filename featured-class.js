@@ -48,6 +48,8 @@
         const art = new Image();
         art.alt = slide.alt;
         art.onload = async () => {
+            // Decode before starting the clock so slow devices see the whole fade.
+            if (art.decode) await art.decode().catch(() => {});
             if (version !== revision) return;
             finishTransition();
             const previous = hero.querySelector("img");
@@ -55,12 +57,13 @@
                 // Keep the old portrait opaque underneath until the new one covers it.
                 previous.setAttribute("aria-hidden", "true");
                 previous.after(art);
-                const fade = art.animate([{opacity:0}, {opacity:1}], {
-                    duration:850, easing:"ease-in-out"
-                });
+                const fade = art.animate([
+                    {opacity:0, transform:"translateX(4%)"},
+                    {opacity:1, transform:"translateX(0)"}
+                ], {duration:1500, easing:"ease-in-out"});
                 fade.finished.then(() => previous.remove());
                 const outgoing = Array.from(copy, el => el.animate(
-                    [{opacity:1}, {opacity:0}], {duration:220, fill:"forwards"}
+                    [{opacity:1}, {opacity:0}], {duration:400, fill:"forwards"}
                 ));
                 effects = [fade, ...outgoing];
                 await outgoing[0].finished;
@@ -79,8 +82,8 @@
             link.textContent = "Explore " + slide.name + "  →";
             if (animate && !reduced.matches && art.animate) {
                 effects.push(...Array.from(copy, el => el.animate([
-                    {opacity:0, translate:"0 6px"}, {opacity:1, translate:"0 0"}
-                ], {duration:470, easing:"ease-out"})));
+                    {opacity:0, translate:"0 18px"}, {opacity:1, translate:"0 0"}
+                ], {duration:850, easing:"ease-out"})));
             }
         };
         art.src = "art/" + slide.id + ".webp";
