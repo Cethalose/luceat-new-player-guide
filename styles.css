@@ -529,3 +529,23 @@ tr:target, tr:hover{background:#302146}
   .modules a {font-size:2.15vw}
   .logo img {width:40px}
 }
+
+/* The featured class retains a steady footprint as portraits rotate. */
+#spotlight .intro p { min-height: 2.8em; }
+#spotlight .gold { background: var(--paper); border-color: var(--gold); box-shadow: none; }
+.spot-controls:not([hidden]) { display: flex; gap: .6rem; margin-top: 1rem; }
+.spot-controls button {
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 56%, transparent);
+  background: var(--paper);
+  border-radius: 2em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: .3em .7em;
+}
+.spot-controls button:hover { color: var(--paper); background: var(--gold); }
+.spot-controls #rotate { min-width: 6.25em; }
+@media (min-width: 681px) {
+  #spotlight .intro { width: 44%; }
+  #spotlight .intro h1 { font-size: clamp(2.7rem, 6.25vw, 7rem); }
+}
