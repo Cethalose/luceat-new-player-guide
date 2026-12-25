@@ -16,6 +16,7 @@
     <nav aria-label="Guide sections">
       <div class="wrap">
         <a href="#overview">Overview</a>
+        <a href="#adventure">Solo adventure</a>
         <a href="#ancestry">Ancestry</a>
         <a href="#classes">Classes</a>
         <a href="#skills">Skills</a>
@@ -50,6 +51,26 @@
         <div class="callout">
           Luceat is engine-authoritative: the game resolves mechanics, resources, combat targets, spell slots, proficiencies, and persistence. The narrator explains resolved results; it does not invent extra character powers.
         </div>
+      </section>
+
+      <section id="adventure">
+        <h2>Your first solo adventure</h2>
+        <p class="section-intro">Try a new Region in the game channel. Each new adventure has its own map and save. Your original campaign stays where you left it.</p>
+        <div class="grid">
+          <article class="card"><h3>Choose a traveler</h3>
+            <p>Start with <code>!adventure new wizard Rowan</code> or <code>!adventure new fighter Mira</code>. Change the name to make it yours. Use <code>!adventure new current</code> to take a copy of your existing character instead.</p>
+            <p>Quick creation supplies gear and spell choices. See <code>!adventure help</code> for custom Wizard choices.</p>
+          </article>
+          <article class="card"><h3>Follow a trail</h3>
+            <p>Use <code>!action survey region</code> and follow one of the directions shown. Check <code>!map</code> to find your way back. Each journey between Places takes one hour.</p>
+            <p>In a town, try <code>!action talk keeper</code> or <code>!action trade</code>. In the wild, try <code>!action search site</code> at three different Places. Read <code>!journal</code> for progress.</p>
+          </article>
+          <article class="card"><h3>Pick your battles</h3>
+            <p>When you see a threat, <code>!combat</code> starts a duel. Try <code>!action attack</code> or <code>!action cast magic missile</code> with a prepared Wizard. You can flee, then use <code>!action rest long</code>.</p>
+            <p>At 300 XP use <code>!levelup</code>. Solo advancement currently reaches level 2 for Fighters and School of Quiet Graves Wizards. The two combat spells here are Magic Missile and Arcane Bolt.</p>
+          </article>
+        </div>
+        <p>Each action saves automatically. Use <code>!adventure leave</code> to return to your original campaign. Find your save with <code>!adventure list</code>, then type <strong>!adventure resume</strong> followed by its ID.</p>
       </section>
 
       <section id="ancestry">
