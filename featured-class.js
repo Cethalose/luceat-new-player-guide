@@ -31,15 +31,45 @@
         timer = setTimeout(() => show(current + 1), 7000);
     }
 
-    function show(index) {
+    const copy = hero.querySelectorAll(".intro > :not(.spot-controls)");
+    let effects = [];
+    function finishTransition() {
+        for (const effect of effects) {
+            if (effect.playState === "running") effect.finish();
+        }
+        effects = [];
+        hero.querySelector("img[aria-hidden]")?.remove();
+    }
+
+    function show(index, animate = true) {
         current = (index + slides.length) % slides.length;
         const slide = slides[current];
         const version = ++revision;
         const art = new Image();
         art.alt = slide.alt;
-        art.onload = () => {
+        art.onload = async () => {
             if (version !== revision) return;
-            hero.querySelector("img").replaceWith(art);
+            finishTransition();
+            const previous = hero.querySelector("img");
+            if (animate && !reduced.matches && art.animate) {
+                // Keep the old portrait opaque underneath until the new one covers it.
+                previous.setAttribute("aria-hidden", "true");
+                previous.after(art);
+                const fade = art.animate([{opacity:0}, {opacity:1}], {
+                    duration:850, easing:"ease-in-out"
+                });
+                fade.finished.then(() => previous.remove());
+                const outgoing = Array.from(copy, el => el.animate(
+                    [{opacity:1}, {opacity:0}], {duration:220, fill:"forwards"}
+                ));
+                effects = [fade, ...outgoing];
+                await outgoing[0].finished;
+                for (const effect of outgoing) effect.cancel();
+            } else {
+                previous.replaceWith(art);
+            }
+            if (version !== revision) return;
+
             hero.className = "vista portrait theme-" + slide.id;
             hero.querySelector(".kicker span").textContent =
                 String(current + 1).padStart(2, "0") + " of " + slides.length;
@@ -47,6 +77,11 @@
             hero.querySelector("p").textContent = slide.motto;
             link.href = slide.href;
             link.textContent = "Explore " + slide.name + "  →";
+            if (animate && !reduced.matches && art.animate) {
+                effects.push(...Array.from(copy, el => el.animate([
+                    {opacity:0, translate:"0 6px"}, {opacity:1, translate:"0 0"}
+                ], {duration:470, easing:"ease-out"})));
+            }
         };
         art.src = "art/" + slide.id + ".webp";
         schedule();
@@ -68,9 +103,9 @@
     }
     document.addEventListener("visibilitychange", schedule);
     reduced.addEventListener("change", () => {
-        if (reduced.matches) rotating = false;
+        if (reduced.matches) { rotating = false; finishTransition(); }
         schedule();
     });
-    if (current) show(current);
+    if (current) show(current, false);
     else schedule();
 })();

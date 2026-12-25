@@ -503,7 +503,7 @@ tr:target, tr:hover{background:#302146}
 .illustrated code{color:var(--gold)}
 .vista.portrait{background:var(--paper);border-color:var(--gold)}
 .portrait img{width:72%;object-position:50% 30%}
-.portrait:before{background:linear-gradient(90deg,var(--paper) 28%,transparent 51%)}
+.portrait:before{background:linear-gradient(90deg,var(--portrait-bg,var(--paper)) 28%,transparent 51%)}
 .portrait .intro p{max-width:26ch}
 .portrait .intro{width:38%}
 .class-links{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;font-weight:650}
@@ -515,7 +515,7 @@ tr:target, tr:hover{background:#302146}
 @media(max-width:680px){
   .portrait img{width:100%}
   .portrait .intro{width:100%}
-  .portrait:before{background:linear-gradient(0deg,var(--paper) calc(100% - 56vw),transparent calc(100% - 35vw))}
+  .portrait:before{background:linear-gradient(0deg,var(--portrait-bg,var(--paper)) calc(100% - 56vw),transparent calc(100% - 35vw))}
   .vista.portrait .shell{padding-top:52vw}
   .class-links{gap:1rem;font-size:.9rem}
 }
@@ -548,4 +548,15 @@ tr:target, tr:hover{background:#302146}
 @media (min-width: 681px) {
   #spotlight .intro { width: 44%; }
   #spotlight .intro h1 { font-size: clamp(2.7rem, 6.25vw, 7rem); }
+}
+
+@property --spot-paper {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #100921;
+}
+#spotlight { --spot-paper: var(--paper); --portrait-bg: var(--spot-paper); background: var(--spot-paper); }
+@media (prefers-reduced-motion: no-preference) {
+  #spotlight { transition: --spot-paper 600ms ease, border-color 600ms ease; }
+  #spotlight .spot-controls button { transition: color 350ms, border-color 350ms; }
 }
