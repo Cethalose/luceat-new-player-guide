@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Luceat</title>
+  <link rel="stylesheet" href="styles.css?v=dc38793702">
+  <link rel="icon" href="art/star.svg">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <nav class="mast" aria-label="Main">
+    <div class="shell">
+      <a class="logo" href="index.html"><img src="art/star.svg" width="58" height="46" alt="">LUCEAT</a>
+      <div class="modules">
+        <a href="index.html">Guide</a>
+        <a href="classes.html">Classes</a>
+        <a href="spells.html">Spellbook</a>
+        <a href="progression.html">Progression</a>
+        <a href="equipment.html">Equipment</a>
+      </div>
+    </div>
+  </nav>
+  <main id="content" class="shell" style="padding: 2.5rem 0 4rem; max-width: 820px;">
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> January 1, 2027<br>
+    <strong>Operator:</strong> Sanctus Enterprises LLC (independent developer of Luceat)</p>
+
+    <h2>1. Overview</h2>
+    <p>Luceat is a cooperative tabletop-inspired RPG delivered as a Discord Activity and companion Discord bot. This Privacy Policy explains what information Luceat accesses, how it is stored and used, and how you can delete your data.</p>
+
+    <h2>2. Information We Collect</h2>
+    <ul>
+      <li><strong>Discord Account Identity (OAuth2 <code>identify</code> scope only):</strong> Your Discord user ID, username, and avatar URL, solely to identify your player profile and attribute your characters, actions, and saves. We do not request your email address, friend list, payment details, or access to private messages.</li>
+      <li><strong>Ephemeral Activity Context:</strong> Discord Activity instance/channel identifiers used strictly in memory while your session is active so friends in the same channel can discover and join your live party.</li>
+      <li><strong>Gameplay &amp; Save Data:</strong> Characters you create (name, ancestry, class, stats, inventory, spells, notes, guild standing), generated worlds/campaigns, and the shared party Adventure Log containing actions and dialogue submitted inside Luceat.</li>
+      <li><strong>Optional Appearance &amp; Custom Portraits:</strong> If you choose to enter a character gender presentation or appearance description, that text is saved with your character. If you trigger custom portrait generation (when enabled on the server), the resulting image file is stored on Luceat's server and linked to your character.</li>
+      <li><strong>Operational Logs:</strong> Standard HTTP request status logs and error diagnostics (such as method, route, status code, and timestamps) used solely to keep the service reliable and secure.</li>
+    </ul>
+
+    <h2>3. How We Use Information</h2>
+    <ul>
+      <li>To run gameplay, save and resume your solo or multiplayer adventures, and synchronize state across party members and Discord chat saves.</li>
+      <li>To generate optional freeform narration using Luceat's self-hosted language model running directly on Luceat's own server (without sending your Discord identity to third-party LLM APIs).</li>
+      <li>If custom portrait generation is enabled and you click <strong>Generate Custom Portrait</strong>, only a non-identifying visual prompt (ancestry, class, gender presentation, visible equipment hints, and your appearance description—never your Discord user ID, username, or Adventure Log) is sent to the configured third-party image generation provider.</li>
+    </ul>
+
+    <h2>4. Data Sharing &amp; Advertising</h2>
+    <p>Sanctus Enterprises LLC does <strong>not</strong> sell, rent, trade, or broker Discord user data or gameplay data to advertisers, data brokers, or third parties. Luceat contains no third-party advertising trackers. Gameplay information within a multiplayer campaign is visible only to the other players participating in that same campaign.</p>
+
+    <h2>5. Age Requirement</h2>
+    <p>Luceat is intended strictly for users who are at least 13 years old (or the minimum age of digital consent required in your country, in compliance with Discord's Terms of Service). We do not knowingly collect information from children under that age.</p>
+
+    <h2>6. Retention &amp; How to Delete Your Data</h2>
+    <ul>
+      <li><strong>Instant Self-Service Deletion:</strong> From the Luceat Lobby, open <strong>Saved Adventures</strong> and click <strong>Delete</strong> on any save. If you are the host, this immediately deletes the campaign save directory and all associated custom portrait files. If you are a guest player, this immediately removes your character and deletes your custom portrait file from that campaign.</li>
+      <li><strong>Revoke Discord Authorization:</strong> You can revoke Luceat's OAuth2 access anytime inside Discord under <strong>User Settings → Authorized Apps</strong>.</li>
+      <li><strong>Full Privacy / Deletion Requests:</strong> To request removal of any remaining data or ask privacy questions, open an issue on <a href="https://github.com/Cethalose/luceat-new-player-guide/issues" rel="noopener noreferrer">GitHub Issues</a> (please do not post private secrets; include only a contact reference or follow-up instructions). Verified requests are processed within 30 days.</li>
+    </ul>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>If Luceat's data practices change materially, this page will be updated with a new effective date before the change takes effect. Continued use of Luceat after an update indicates acceptance of the revised policy.</p>
+
+    <p style="margin-top: 2rem;"><a href="terms.html">Terms of Service</a> &middot; <a href="NOTICE.md">Attribution &amp; SRD Notice</a> &middot; <a href="index.html">Back to Guide</a></p>
+  </main>
+  <footer class="footer">
+    <div class="shell">
+      <p>Luceat is an independent, unofficial implementation operated by Sanctus Enterprises LLC. <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="NOTICE.md">NOTICE.md</a></p>
+    </div>
+  </footer>
+</body>
+</html>
