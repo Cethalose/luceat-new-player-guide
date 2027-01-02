@@ -11,3 +11,5 @@ Disclaimer: Luceat is an independent, unofficial implementation. It is not affil
 Sanctus-authored compatibility profiles in Luceat use original Luceat-facing descriptions and should not be read as official tabletop sourcebook text.
 
 Equipment data adapted from the [5e-bits 2014 equipment dataset](https://github.com/5e-bits/5e-database/blob/main/src/2014/en/5e-SRD-Equipment.json). Luceat normalizes item names, prices, weights and pack contents, and provides its own summaries of the [SRD 5.1](https://dnd.wizards.com/resources/systems-reference-document) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Magic items data adapted from the [5e-bits 2014 magic items dataset](https://github.com/5e-bits/5e-database/blob/main/src/2014/en/5e-SRD-Magic-Items.json) (all 362 standard SRD 5.1 entries) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
